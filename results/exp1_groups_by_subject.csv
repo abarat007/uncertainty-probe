@@ -1,0 +1,11 @@
+subject,both_correct,only_smol_wrong,only_qwen_wrong,both_wrong
+computer_security,44,30,9,17
+high_school_chemistry,33,39,19,59
+high_school_physics,29,25,21,71
+logical_fallacies,69,44,8,29
+nutrition,52,43,18,37
+philosophy,57,32,17,44
+professional_accounting,23,46,18,63
+professional_law,26,33,20,71
+professional_medicine,46,42,29,33
+world_religions,79,31,9,31

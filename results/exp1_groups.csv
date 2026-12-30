@@ -1,0 +1,5 @@
+group,n,percent
+both_correct,458,31.6736
+only_smol_wrong,365,25.242
+only_qwen_wrong,168,11.6183
+both_wrong,455,31.4661

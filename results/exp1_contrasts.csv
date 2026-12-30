@@ -1,0 +1,5 @@
+model,contrast,estimate,lower,upper,n
+qwen,disagreement_probe_minus_max_prob,-0.0431608,-0.0837924,-0.00278213,533
+qwen,specificity_gap_probe_minus_max_prob,-0.013846,-0.042034,0.0138008,1446
+smol,disagreement_probe_minus_max_prob,-0.0578319,-0.116829,0.000953726,533
+smol,specificity_gap_probe_minus_max_prob,-0.0542694,-0.0922243,-0.015757,1446

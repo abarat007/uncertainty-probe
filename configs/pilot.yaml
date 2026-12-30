@@ -1,0 +1,48 @@
+# Pilot configuration. Hashed at freeze; any later change must be logged as a deviation.
+seed: 1729
+dataset: cais/mmlu
+models:
+  qwen: Qwen/Qwen2.5-1.5B-Instruct
+  smol: HuggingFaceTB/SmolLM2-1.7B-Instruct
+subjects:
+  source:
+    - high_school_psychology
+    - high_school_macroeconomics
+    - high_school_biology
+    - high_school_world_history
+    - high_school_mathematics
+    - high_school_us_history
+  heldout:            # first four from the original spec, last six added before any model was run
+    - philosophy
+    - professional_law
+    - high_school_physics
+    - computer_security
+    - professional_medicine
+    - professional_accounting
+    - high_school_chemistry
+    - nutrition
+    - world_religions
+    - logical_fallacies
+caps: {source: 200, heldout: 150}
+train_fraction: 0.85  # remainder is the in-domain test; selection uses CV inside train
+max_tokens: 1024
+max_new_tokens: 12
+near_duplicate_cosine: 0.95
+passage_prefix_chars: 200
+passage_min_chars: 300
+layer_fractions: [0.25, 0.5, 0.75, 1.0]
+extract: {shard_size: 50, dtype: float32}
+fit:
+  c_grid: [0.0001, 0.001, 0.01, 0.1, 1.0]
+  folds: 5
+  repeats: 3
+  tie_tolerance: 0.0001
+  max_iter: 3000
+  permutations: 20
+  train_resamples: 50
+evaluate:
+  bootstrap_draws: 2000
+  coverages: [0.5, 0.7, 0.9, 1.0]
+  min_per_class: 10
+  overall_parse_gate: 0.90
+  subject_parse_gate: 0.80

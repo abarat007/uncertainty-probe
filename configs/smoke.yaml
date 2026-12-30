@@ -1,0 +1,3 @@
+# Real-checkpoint smoke test: official dev questions from source subjects only. Never used for fitting.
+base: configs/pilot.yaml
+dev_per_subject: 4

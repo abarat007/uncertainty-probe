@@ -1,0 +1,22 @@
+{
+  "created": "2026-12-30T01:37:17Z",
+  "dataset": {
+    "license": [
+      "mit"
+    ],
+    "repo": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe"
+  },
+  "models": {
+    "qwen": {
+      "license": "apache-2.0",
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    "smol": {
+      "license": "apache-2.0",
+      "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674"
+    }
+  }
+}

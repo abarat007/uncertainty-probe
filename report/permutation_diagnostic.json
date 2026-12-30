@@ -1,0 +1,58 @@
+{
+ "qwen": {
+  "error_rate_by_subject": {
+   "high_school_biology": 0.306,
+   "high_school_macroeconomics": 0.412,
+   "high_school_mathematics": 0.671,
+   "high_school_psychology": 0.265,
+   "high_school_us_history": 0.282,
+   "high_school_world_history": 0.259
+  },
+  "within": {
+   "mean": 0.5724,
+   "standard_error": 0.0038,
+   "p2.5": 0.463,
+   "p97.5": 0.667
+  },
+  "global": {
+   "mean": 0.4991,
+   "standard_error": 0.0045,
+   "p2.5": 0.372,
+   "p97.5": 0.615
+  },
+  "rates": {
+   "mean": 0.5748,
+   "standard_error": 0.0034,
+   "p2.5": 0.481,
+   "p97.5": 0.657
+  }
+ },
+ "smol": {
+  "error_rate_by_subject": {
+   "high_school_biology": 0.459,
+   "high_school_macroeconomics": 0.671,
+   "high_school_mathematics": 0.676,
+   "high_school_psychology": 0.459,
+   "high_school_us_history": 0.453,
+   "high_school_world_history": 0.429
+  },
+  "within": {
+   "mean": 0.5083,
+   "standard_error": 0.002,
+   "p2.5": 0.462,
+   "p97.5": 0.56
+  },
+  "global": {
+   "mean": 0.498,
+   "standard_error": 0.002,
+   "p2.5": 0.445,
+   "p97.5": 0.553
+  },
+  "rates": {
+   "mean": 0.5085,
+   "standard_error": 0.0021,
+   "p2.5": 0.448,
+   "p97.5": 0.561
+  }
+ }
+}

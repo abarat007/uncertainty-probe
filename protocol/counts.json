@@ -1,0 +1,39 @@
+{
+  "exclusions": {
+    "duplicate_stem": 68,
+    "over_cap": 2732,
+    "repeated_options": 3
+  },
+  "heldout_rows_available": 3493,
+  "near_pairs": 303,
+  "per_subject": {
+    "computer_security|ood_test": 100,
+    "high_school_biology|id_test": 30,
+    "high_school_biology|train": 170,
+    "high_school_chemistry|ood_test": 150,
+    "high_school_macroeconomics|id_test": 30,
+    "high_school_macroeconomics|train": 170,
+    "high_school_mathematics|id_test": 30,
+    "high_school_mathematics|train": 170,
+    "high_school_physics|ood_test": 146,
+    "high_school_psychology|id_test": 30,
+    "high_school_psychology|train": 170,
+    "high_school_us_history|id_test": 30,
+    "high_school_us_history|train": 170,
+    "high_school_world_history|id_test": 30,
+    "high_school_world_history|train": 170,
+    "logical_fallacies|ood_test": 150,
+    "nutrition|ood_test": 150,
+    "philosophy|ood_test": 150,
+    "professional_accounting|ood_test": 150,
+    "professional_law|ood_test": 150,
+    "professional_medicine|ood_test": 150,
+    "world_religions|ood_test": 150
+  },
+  "pool": 5449,
+  "splits": {
+    "id_test": 180,
+    "ood_test": 1446,
+    "train": 1020
+  }
+}

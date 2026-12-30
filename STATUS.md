@@ -1,18 +1,19 @@
 # Status
 
-**Real results: none yet.** The protocol is not frozen and no test question has been run through a model.
+**Real results: none yet.**
 
 | Stage | State |
 |---|---|
-| Code, splits, offline tests | Done: 49 tests pass; offline smoke run passes on fabricated data |
+| Code, splits, offline tests | Done: 51 tests pass; offline smoke run passes on fabricated data |
 | Real-checkpoint smoke test (24 dev questions) | Done for both models |
-| Protocol freeze | **Blocked on a decision about the primary endpoint (below)** |
-| Extraction, fitting, evaluation, report | Not started |
+| Protocol freeze | Done, with weighted and literal confidence as co-primary comparators |
+| Extraction | Running locally, about 1.6 hours for both models |
+| Fitting, evaluation, report | Not started |
 
 ## Smoke findings (Apple M4 Max, MPS, float32)
 
 - Hooks match the library's hidden states exactly. The final block's hook plus the final norm equals the last returned state.
-- Measured speed: Qwen 0.66 s and SmolLM2 0.86 s per question, so about 1.5 hours in total with a 30% margin. No GPU rental needed.
+- Measured speed: Qwen 0.98 s and SmolLM2 1.15 s per question, so about 2 hours in total with a 30% margin. No GPU rental needed.
 - **Verbal confidence collapses.** With the specified prompt Qwen says 100 on 24/24 questions and SmolLM2 on 23/24. The
   parse-coverage gate would pass, yet the comparison would be against a near-constant score (AUROC about 0.5).
 - Four prompt wordings were compared on dev questions by answer variety only, never by correctness. Two of them moved a
@@ -22,4 +23,5 @@
 
 ## Next
 
-Decide the primary comparator, update the protocol and tests, then `uv run uncertainty freeze`.
+If extraction is interrupted, rerun `uv run uncertainty extract --model qwen --resume` (then `--model smol`); finished
+shards are verified and skipped. Then run `fit`, `evaluate`, `report` and `scripts/verify_artifacts.py`.

@@ -1,0 +1,34 @@
+{
+  "code_digest": "caa10efecf12cb10176830d6e51471ac3b35fe946440cd6b221f639b52784e25",
+  "config_hash": "2e24e062baa05c8d232843c06bb3ae979c8368302c97c94ba7cb85d86283a615",
+  "created": "2026-12-30T01:59:47Z",
+  "data_hashes": {
+    "labels_test.parquet": "785da5ca8fa47a8ab94ca690e96f47ee6b6b59b8ecb7f12c44f0dbcd4addbac7",
+    "labels_train.parquet": "f21dc77475c3a61fb29f463bd064e4c4000b9c2cfb1fa5788d8bc823c041e25c",
+    "questions.parquet": "8f48ead7ef22e30846a9af75e7d29b635d3bb8f0cdf350897d970242c7b65a64",
+    "split_manifest.parquet": "02c89e1ba6aac06111a9b053196422381b4237b9391313bef210cb94ff3945d1"
+  },
+  "resources": {
+    "created": "2026-12-30T01:37:17Z",
+    "dataset": {
+      "license": [
+        "mit"
+      ],
+      "repo": "cais/mmlu",
+      "revision": "c30699e8356da336a370243923dbaf21066bb9fe"
+    },
+    "models": {
+      "qwen": {
+        "license": "apache-2.0",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+      },
+      "smol": {
+        "license": "apache-2.0",
+        "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674"
+      }
+    }
+  },
+  "run_id": "pilot-2026-12-30-2e24e062"
+}

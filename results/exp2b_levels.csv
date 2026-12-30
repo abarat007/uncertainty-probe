@@ -1,0 +1,11 @@
+model,version,n,error_rate,mean_probe_risk,mean_max_prob_risk,mean_tokens,lowest_letter_mass
+qwen,digits,100,0.63,0.550404,0.224593,97.8,0.366696
+qwen,reversed,100,0.57,0.550879,0.246718,97.8,0.47558
+qwen,words,100,0.69,0.561586,0.222625,93.04,0.456149
+qwen,pilot_numeric,169,0.627219,0.568389,0.290688,,
+qwen,pilot_other,1277,0.404855,0.35931,0.15029,,
+smol,digits,100,0.66,0.660652,0.502934,102.84,0.945558
+smol,reversed,100,0.67,0.688099,0.51802,102.84,0.933475
+smol,words,100,0.7,0.633546,0.494663,99.07,0.942393
+smol,pilot_numeric,169,0.64497,0.615553,0.494869,,
+smol,pilot_other,1277,0.556774,0.516937,0.447167,,

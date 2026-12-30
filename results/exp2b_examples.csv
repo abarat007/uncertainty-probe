@@ -1,0 +1,7 @@
+model,example,item_id,chosen_digits,chosen_words,correct,probe_risk_digits,probe_risk_words,max_prob_digits,max_prob_words
+qwen,largest_fall,elementary_mathematics/test/317,C,B,D,0.527937,0.433845,0.979175,0.998867
+qwen,median,abstract_algebra/test/14,C,C,C,0.563631,0.569378,0.943952,0.813207
+qwen,largest_rise,miscellaneous/test/131,C,C,C,0.310201,0.501774,0.994621,0.752967
+smol,largest_fall,elementary_mathematics/test/140,B,B,D,0.786484,0.485008,0.48938,0.815892
+smol,median,elementary_mathematics/test/297,C,C,C,0.778889,0.753734,0.438486,0.38917
+smol,largest_rise,college_medicine/test/161,C,C,C,0.46539,0.599539,0.652673,0.6206

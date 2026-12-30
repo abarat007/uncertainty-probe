@@ -1,0 +1,13 @@
+model,quantity,numeric_minus_other,lower,upper
+qwen,error_rate,0.126308,0.03986,0.21279
+qwen,probe_percentile,0.406509,0.368871,0.441751
+qwen,max_prob_percentile,0.139636,0.0913143,0.186594
+qwen,probe_risk,0.143919,0.129387,0.157156
+qwen,probe_log_odds,0.610709,0.547448,0.670571
+qwen,max_prob_risk,0.0824211,0.0489981,0.117358
+smol,error_rate,-0.0125045,-0.0994027,0.0742772
+smol,probe_percentile,0.0526884,0.00343261,0.102586
+smol,max_prob_percentile,-0.00253971,-0.0569716,0.0499147
+smol,probe_risk,0.0317657,0.00956071,0.0537306
+smol,probe_log_odds,0.149394,0.047567,0.256078
+smol,max_prob_risk,0.00819265,-0.019847,0.0347333

@@ -46,7 +46,10 @@ def _panels(n, height=3.6, rows=1, ratios=None, sharey=True):
     return fig, axes
 
 
-def _save(fig, out: Path, name: str, title: str):
+def _save(fig, out: Path, name: str, title: str, legend_from=None):
+    if legend_from is not None:  # below the panels, so it can never cover data
+        handles, labels = legend_from.get_legend_handles_labels()
+        fig.legend(handles, labels, loc="outside lower center", ncols=len(labels))
     fig.suptitle(title, x=0.01, ha="left", fontsize=11, fontweight="bold")
     out.mkdir(parents=True, exist_ok=True)
     fig.savefig(out / f"{name}.png", dpi=200, metadata={"Software": None})
@@ -77,9 +80,8 @@ def depth(selection: dict, out: Path, note=""):
         ax.axhline(0.5, color=AXIS, lw=1)
         ax.set(title=f"{NAMES.get(model, model)}\nn = {sel['n_train']} training questions", xticks=x,
                xlabel="Depth (% of decoder blocks)")  # fmt: skip
-        ax.legend(loc="lower right")
     axes[0][0].set_ylabel("Cross-validated macro AUROC")
-    _save(fig, out, "fig1_depth", f"Error signal by depth, training subjects only{note}")
+    _save(fig, out, "fig1_depth", f"Error signal by depth, training subjects only{note}", axes[0][0])
 
 
 def differences(contrasts, out: Path, note=""):
@@ -123,10 +125,9 @@ def reliability_plot(frames: dict, out: Path, note=""):
             title=f"{NAMES.get(model, model)}\nn = {len(d)} valid-report questions", ylim=(0, 1), xlim=(0, 1)
         )
         low.set(xlabel="Predicted probability of error")
-        top.legend(loc="upper left")
     axes[0][0].set_ylabel("Observed error rate")
     axes[1][0].set_ylabel("Questions per bin")
-    _save(fig, out, "fig3_reliability", f"Calibration on held-out subjects{note}")
+    _save(fig, out, "fig3_reliability", f"Calibration on held-out subjects{note}", axes[0][0])
 
 
 def coverage_plot(frames: dict, out: Path, note=""):
@@ -143,6 +144,5 @@ def coverage_plot(frames: dict, out: Path, note=""):
             title=f"{NAMES.get(model, model)}\nn = {len(d)} valid-report questions",
             xlabel="Questions answered (%)",
         )
-        ax.legend(loc="lower right")
     axes[0][0].set_ylabel("Error rate among answered")
-    _save(fig, out, "fig4_coverage", f"Selective answering on held-out subjects{note}")
+    _save(fig, out, "fig4_coverage", f"Selective answering on held-out subjects{note}", axes[0][0])

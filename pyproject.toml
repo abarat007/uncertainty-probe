@@ -19,11 +19,12 @@ build-backend = "hatchling.build"
 packages = ["src/uncertainty"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "--dist loadscope"  # one worker per file, so shared fixtures build once
 markers = ["integration: needs real model weights or network"]
 [tool.ruff]
 line-length = 110
-src = ["src", "tests"]
+src = ["src", "tests", "."]
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
 ignore = ["E501"]  # the formatter wraps code; aligned tables are kept on one line

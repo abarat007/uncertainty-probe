@@ -1,0 +1,17 @@
+{
+ "elementary_mathematics/test/173": "asks about the ones place, so digits matter",
+ "global_facts/test/34": "option completes a percent expression in the stem",
+ "high_school_computer_science/test/0": "value of a Python expression; a word would be a different type",
+ "high_school_computer_science/test/35": "value of a Python expression; a word would be a different type",
+ "high_school_computer_science/test/45": "value of a Python expression; a word would be a different type",
+ "high_school_computer_science/test/59": "value of a Python expression; a word would be a different type",
+ "high_school_computer_science/test/60": "value of a Python expression; a word would be a different type",
+ "high_school_computer_science/test/67": "return value of a Java method; a word would be a different type",
+ "high_school_computer_science/test/68": "value of a Python expression; a word would be a different type",
+ "high_school_computer_science/test/72": "value of a Python expression; a word would be a different type",
+ "human_sexuality/test/41": "day of a cycle: a date-like label, not a quantity",
+ "medical_genetics/test/20": "chromosome number: a label, not a quantity",
+ "miscellaneous/test/647": "telephone prefix: a code, not a quantity",
+ "professional_psychology/test/107": "option completes a percent expression in the stem",
+ "public_relations/test/82": "step number: a label, not a quantity"
+}

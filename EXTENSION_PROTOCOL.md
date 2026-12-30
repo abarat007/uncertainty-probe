@@ -1,0 +1,99 @@
+# Extension protocol
+
+Written after the pilot was finished and before any result below was computed. The pilot protocol
+([PROTOCOL.md](PROTOCOL.md)), its code, fitted probes, cached activations and predictions are not changed. New code is
+in `extension/`, per-question outputs in `artifacts/extension/` (local only), and aggregates in `results/` and `figures/`.
+
+**Question.** When a linear probe predicts that a language model will make a mistake, is it detecting uncertainty
+specific to that model, or recognisable characteristics of difficult questions?
+
+## What kind of evidence each part is
+
+| Part | Status |
+|---|---|
+| Pilot (RQ1) | **Original frozen experiment.** Protocol fixed before any test question was run |
+| Experiment 1, cross-model | **Post hoc.** Analysis fixed here before it was computed, but on test data already used in the pilot |
+| Experiment 2A, numeric subgroups | **Post hoc and exploratory.** The pattern was found in these same questions |
+| Experiment 2B, digits to words | **New experiment.** Fresh questions, analysis fixed here before any model saw them |
+| Experiment 3, review budgets | **Post hoc.** The 20% budget had already been seen in the error audit and the demo |
+
+Nothing here is preregistered: the plan sits in this repository's own history, not with an outside registry.
+
+## Conventions
+
+- y = 1 means the model was wrong. Higher scores mean more risk. Probe scores of the two models are never compared directly.
+- Macro AUROC averages per-subject AUROCs, as in the pilot. A subject counts only if it has both classes.
+- Intervals are 95% percentile bootstrap intervals with 2,000 draws and the pilot's seed. They treat the fitted probes and
+  the ten subjects as fixed. There is no correction for multiple comparisons.
+- Any group with fewer than 10 errors or 10 correct answers is labelled small.
+
+## Experiment 1: is the probe specific to its own model? (RQ2)
+
+Both models answered the same 1,446 questions. Match by question ID and check that text, options, gold answer and split agree.
+
+1. **Four groups:** both right, only Qwen wrong, only SmolLM2 wrong, both wrong.
+2. **Own versus other:** each probe's macro AUROC for its own model's errors, for the other model's errors, and the
+   difference. Bootstrap resamples questions within subject and group.
+3. **Main analysis, disagreement questions only:** does each probe give higher risk where its own model is the one that
+   is wrong? Macro AUROC, bootstrap within subject and group. Pooled AUROC is a check, because groups are small.
+4. Repeat all of it for maximum answer probability, and report probe minus maximum probability.
+
+**Reading it.** On disagreement questions the two models' error labels are exact opposites. A score that only tracked
+difficulty shared by both models would sit near 0.5. Above 0.5 is evidence of model-specific information. It is not proof:
+question type can still favour one model, and it says nothing about self-awareness.
+
+## Experiment 2A: numeric questions in the pilot data (RQ2)
+
+Numeric means at least three of four options start with a number (`scripts/audit_patterns_rules.py`). For numeric and
+other questions, per model: count, error rate, mean risk percentile within subject, and pooled and macro AUROC for the probe
+and maximum probability. Macro AUROC uses subjects with at least 10 errors and 10 correct answers in the group. The
+within-subject differences follow the earlier audit. Percentile differences are about ranking, not calibration.
+
+## Experiment 2B: does writing 24 as "twenty-four" change the probe? (RQ2)
+
+**Questions.** MMLU test questions never run in this project, from subjects the probe was not trained on.
+- Include: all four options are bare whole numbers from 0 to 999.
+- Exclude by rule: probe-training subjects, pilot questions and near copies, and stems where the written form or a date may
+  matter (digits, rounding, place value, bases, decimals, years, program output).
+- Exclude by hand, before any model run: numbers used as labels or code values. Listed with reasons in
+  `extension/exp2b_manual_exclusions.json`.
+- From what remains, take 100 in a seeded hash order. IDs: `results/exp2b_item_ids.csv`.
+
+**Three versions of each question,** through the frozen models and frozen probes with the pilot's prompt:
+digits (original); words (each option spelled out, same order); reversed (digits, options in reverse order, answer key
+remapped). Question stems never change. Reversal is a yardstick for how much a change that should not matter moves the scores.
+
+**Primary comparison, per model:** mean paired change in probe risk, words minus digits. Bootstrap over questions.
+The formatting explanation predicts a negative change: fewer digits, less risk.
+
+**Secondary:** the same change in log-odds; change in maximum answer probability; share of questions where the chosen option
+changes, by content; share where correctness changes; the primary comparison only where the answer stays the same; all of
+these for reversal; mean absolute change for words against reversal.
+
+**Size.** The change is compared with the pilot gap: the within-subject difference in probe risk between numeric and other
+questions. Reading rule, fixed now:
+
+| Result | Reading |
+|---|---|
+| Interval below 0, change at least half the gap | Digit formatting of options explains much of the pattern |
+| Interval below 0, change under half the gap | Formatting contributes, but most of the pattern is something else |
+| Interval includes 0 | No clear effect of option formatting |
+| Interval above 0 | Opposite of the formatting explanation |
+
+**Known limits.** Words also change token count and sequence length. Stems keep their digits, so only option formatting is
+tested. Most questions are mathematics.
+
+## Experiment 3: errors found under a limited review budget (RQ3)
+
+Budgets of 5, 10, 20, 30 and 50%. Methods: random (expected value), weighted confidence, maximum probability, probe,
+output-only classifier, combined classifier. Main version reviews the same share of each subject (rounded per subject, ties by
+question ID); the supplementary version ranks all questions together. Report reviewed, errors found, recall, precision, and
+error rate among unreviewed answers. Paired bootstrap within subject and class for probe minus maximum probability and
+combined minus output-only recall.
+
+Reviewers are assumed to catch every error they see. This is an idealised allocation exercise, not a measurement of human
+reviewers.
+
+## Deviations
+
+None so far.

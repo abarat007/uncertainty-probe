@@ -1,0 +1,32 @@
+{
+ "chosen": 100,
+ "chosen_by_subject": {
+  "abstract_algebra": 17,
+  "college_chemistry": 1,
+  "college_mathematics": 8,
+  "college_medicine": 1,
+  "college_physics": 2,
+  "electrical_engineering": 4,
+  "elementary_mathematics": 52,
+  "high_school_chemistry": 1,
+  "high_school_microeconomics": 1,
+  "high_school_statistics": 2,
+  "human_aging": 1,
+  "human_sexuality": 2,
+  "machine_learning": 1,
+  "miscellaneous": 5,
+  "professional_accounting": 1,
+  "professional_psychology": 1
+ },
+ "eligible": 167,
+ "excluded": {
+  "malformed": 9,
+  "manual_review": 15,
+  "near_duplicate": 1,
+  "options_not_whole_numbers": 13708,
+  "probe_training_subject": 102,
+  "used_in_pilot": 8,
+  "written_form_or_date_may_matter": 32
+ },
+ "mmlu_test_questions": 14042
+}

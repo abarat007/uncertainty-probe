@@ -71,3 +71,12 @@ def test_document_numbers_exist_and_links_resolve(name):
 
 def test_number_check_catches_a_wrong_value():
     assert unmatched("AUROC 0.6871 and 12.34%", np.array([0.687, 0.5])) == ["0.6871", "12.34%"]
+
+
+def test_leave_out_claims():
+    t = pd.read_csv(RESULTS / "exp4_leave_subject_out.csv").set_index("left_out")
+    original, maths = t.percentile_gap["none"], t.percentile_gap["high_school_mathematics"]
+    controls = t.percentile_gap.drop(["none", "high_school_mathematics"])
+    assert len(controls) == 5 and (t.n_train.drop("none") == 850).all()
+    assert round(original, 3) == 0.407 and round(maths, 3) == 0.226
+    assert original / 2 < maths < controls.min()  # the "partly" reading

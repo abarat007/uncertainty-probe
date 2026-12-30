@@ -10,6 +10,7 @@ from extension import exp2a_numeric_existing as e2a
 from extension import exp2b_analyse as e2b
 from extension import exp2b_items as items
 from extension import exp3_review_budget as e3
+from extension import exp4_leave_subject_out as e4
 from uncertainty.metrics import macro_auroc
 
 
@@ -169,3 +170,16 @@ def test_random_review_and_empty_cases():
     none = e3.summarise(0, 0, 0, 4)
     assert np.isnan(none["recall"]) and np.isnan(none["precision"]) and none["error_rate_unreviewed"] == 0
     assert np.isnan(e3.summarise(2, 4, 2, 4)["error_rate_unreviewed"])
+
+
+# Follow-up: leaving out one training subject
+@pytest.mark.parametrize(
+    "maths,expected", [(0.2, "supported"), (0.19, "supported"), (0.3, "partly"), (0.35, "not supported"), (0.5, "not supported")]
+)  # fmt: skip
+def test_leave_out_reading_rule(maths, expected):
+    assert e4.reading(0.4, maths, [0.35, 0.42]) == expected
+
+
+def test_percentiles_stay_inside_each_subject():
+    got = e4.percentile_within(np.array([0.1, 0.9, 5.0, 4.0]), np.array(["a", "a", "b", "b"]))
+    assert got.tolist() == [0.5, 1.0, 1.0, 0.5]

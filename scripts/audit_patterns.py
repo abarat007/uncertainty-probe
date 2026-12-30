@@ -11,12 +11,12 @@ import re
 
 import numpy as np
 import pandas as pd
+from audit_patterns_rules import is_numeric
 
 from uncertainty.cli import DATA, active
 from uncertainty.config import ROOT, load_config
 from uncertainty.metrics import auroc, macro_auroc, paired_bootstrap
 
-NUM = re.compile(r"^\s*[\(\$£€+\-−–]*\s*[\d.]*\d")
 WORDS = (
     r"(true|false|yes|no effect|no|higher|lower|increases?|decreases?|overstated|understated|not wrong|wrong)"
 )
@@ -24,7 +24,7 @@ COMP = re.compile(rf"^\s*(\(E\)\s*)?({WORDS}[\s,]+{WORDS}|(i|ii|iii|iv)(,|\s+and
 DRAWS = 1000
 
 q = pd.read_parquet(DATA / "questions.parquet")
-q["numeric"] = [sum(bool(NUM.match(str(c))) for c in cs) >= 3 for cs in q.choices]
+q["numeric"] = [is_numeric(cs) for cs in q.choices]
 q["composite"] = [sum(bool(COMP.match(str(c))) for c in cs) >= 3 for cs in q.choices]
 d = pd.read_parquet(active(load_config(ROOT / "configs" / "pilot.yaml")) / "scored.parquet")
 d = d[d.split == "ood_test"].merge(q[["item_id", "numeric", "composite"]], on="item_id", validate="m:1")

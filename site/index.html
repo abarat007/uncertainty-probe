@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do language models know when they are wrong?</title>
+<meta name="description" content="Explore how well a probe, answer probabilities and stated confidence spot a language model's mistakes.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Do language models know when they are wrong?</h1>
+  <div class="bar">
+    <nav aria-label="Sections">
+      <a href="#play">Beat the probe</a>
+      <a href="#explore">Explore questions</a>
+      <a href="#flag">Flag answers</a>
+      <a href="#types">Question types</a>
+    </nav>
+    <label>Model <select id="model">
+      <option value="qwen">Qwen2.5-1.5B</option>
+      <option value="smol">SmolLM2-1.7B</option>
+    </select></label>
+  </div>
+</header>
+<main id="main" aria-live="polite"><p>Loading…</p></main>
+<footer>
+  <p>Saved results from one completed run on 1,446 test questions. No model runs on this page.</p>
+  <p><a href="https://github.com/abarat007/uncertainty-probe">Code</a> · Questions from
+    <a href="https://huggingface.co/datasets/cais/mmlu">MMLU</a> (Hendrycks et al.), MIT licence:
+    <a href="mmlu-license.txt">notice</a></p>
+</footer>
+</body>
+</html>

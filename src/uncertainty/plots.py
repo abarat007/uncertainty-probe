@@ -52,7 +52,7 @@ def _panels(n, height=3.6, rows=1, ratios=None, sharey=True):
 def _save(fig, out: Path, name: str, title: str, legend_from=None):
     if legend_from is not None:  # below the panels, so it can never cover data
         handles, labels = legend_from.get_legend_handles_labels()
-        fig.legend(handles, labels, loc="outside lower center", ncols=len(labels))
+        fig.legend(handles, labels, loc="outside lower center", ncols=min(len(labels), 3))
     fig.suptitle(title, x=0.01, ha="left", fontsize=11, fontweight="bold")
     out.mkdir(parents=True, exist_ok=True)
     fig.savefig(out / f"{name}.png", dpi=200, metadata={"Software": None})
@@ -104,7 +104,7 @@ def differences(contrasts, out: Path, note=""):
             ax.plot([r.lower, r.upper], [i, i], color=colour, lw=2, solid_capstyle="round")
             ax.scatter(r.delta, i, s=48, color=colour, zorder=3, edgecolors="white", linewidths=1.5)
         ax.axvline(0, color=INK, lw=1)
-        ax.set(title=f"{NAMES.get(model, model)}\nn = {rows.n.min()}–{rows.n.max()} questions, "
+        ax.set(title=f"{NAMES.get(model, model)}\nn = {'–'.join(map(str, sorted({rows.n.min(), rows.n.max()})))} questions, "
                      f"{rows.n_subjects.max()} subjects", xlabel="Difference in macro AUROC (95% interval)")  # fmt: skip
         ax.set_yticks(range(len(names)), [CONTRAST_LABELS[n] for n in names])
         ax.grid(axis="y", visible=False)

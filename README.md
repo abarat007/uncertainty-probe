@@ -18,7 +18,7 @@ Macro AUROC on 1,446 questions from ten held-out subjects (0.5 is chance; higher
 | Combined (output + probe) | 0.701 | 0.652 |
 
 - **The probe beats both kinds of stated confidence** in both models. Against weighted confidence: +0.159 [0.124, 0.195]
-  for Qwen and +0.126 [0.085, 0.166] for SmolLM2. The literal reply had collapsed (at least 97% identical), so that
+  for Qwen and +0.126 [0.085, 0.166] for SmolLM2. The literal reply had collapsed (100% identical for Qwen, 96.7% for SmolLM2), so that
   comparison is close to probe versus chance.
 - **The probe did not beat the answer probabilities.** Adding it to the output features changed macro AUROC by +0.003
   [-0.004, 0.010] and +0.002 [-0.010, 0.013].

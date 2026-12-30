@@ -1,0 +1,10 @@
+# Used instead of .gitignore, so the generated data.json is uploaded. Everything not listed stays on this machine.
+/*
+!index.html
+!style.css
+!app.js
+!logic.js
+!data.json
+!mmlu-license.txt
+!fonts
+!vercel.json

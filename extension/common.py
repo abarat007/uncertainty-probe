@@ -6,6 +6,7 @@ Conventions, same as the pilot: y = 1 means the model answered wrongly; a higher
 from __future__ import annotations
 
 import json
+import sys
 from collections.abc import Callable
 from pathlib import Path
 
@@ -13,6 +14,9 @@ import numpy as np
 import pandas as pd
 
 from uncertainty.config import ROOT, load_config
+
+sys.path.insert(0, str(ROOT / "scripts"))
+from audit_patterns_rules import is_numeric  # noqa: E402
 
 CFG = load_config(ROOT / "configs" / "pilot.yaml")
 PILOT = ROOT / "artifacts" / "pilot-2026-12-30-2e24e062"
@@ -27,6 +31,12 @@ def load_heldout() -> pd.DataFrame:
     """Saved predictions, gold answers and error labels for the 1,446 held-out questions, both models."""
     scored = pd.read_parquet(PILOT / "scored.parquet")
     return scored[scored.split == "ood_test"].reset_index(drop=True)
+
+
+def numeric_question_ids() -> set[str]:
+    """Pilot questions that the error audit's rule calls numeric (scripts/audit_patterns_rules.py)."""
+    questions = pd.read_parquet(ROOT / "data" / "questions.parquet")
+    return set(questions.item_id[[is_numeric(c) for c in questions.choices]])
 
 
 def add_risk_percentiles(frame: pd.DataFrame, methods=("probe", "max_prob")) -> pd.DataFrame:

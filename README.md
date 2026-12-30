@@ -82,6 +82,7 @@ uv run python -m extension.exp2b_run qwen
 uv run python -m extension.exp2b_run smol
 uv run python -m extension.exp2b_analyse
 uv run python -m extension.exp3_review_budget
+uv run python -m extension.exp4_leave_subject_out
 uv run python -m extension.figures
 uv run python -m extension.check_numbers  # every number in the documents against results/
 ```

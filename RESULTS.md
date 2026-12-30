@@ -149,7 +149,7 @@ Percentile differences describe ranking. They are not calibration errors.
 **Alternative explanations.** Words also change tokenisation and prompt length (about four tokens shorter on average). Stems keep
 their digits. Most questions are mathematics. The test cannot isolate one mechanism.
 
-**A possible reason for Qwen's pattern (not tested).** Mathematics was by far its worst training subject:
+**A possible reason for Qwen's pattern (tested in the follow-up below).** Mathematics was by far its worst training subject:
 
 | Training subject | Qwen error rate | SmolLM2 error rate |
 |---|---|---|
@@ -161,6 +161,25 @@ their digits. Most questions are mathematics. The test cannot isolate one mechan
 | High school world history | 0.259 | 0.429 |
 
 ![Numeric formatting](figures/fig3_numeric_formatting.png)
+
+## Follow-up: Qwen's probe without mathematics (post hoc)
+
+The probe was refitted with one training subject left out at a time, with settings unchanged. The gap is numeric minus other,
+within subject, on the same 1,446 held-out questions. The refit on all six subjects reproduces the pilot probe exactly.
+
+| Left out | Training error rate | Gap in risk percentile | Change from original | Gap in probe risk | Macro AUROC |
+|---|---|---|---|---|---|
+| Nothing (original) | 0.366 | +0.407 [0.369, 0.442] | | +0.144 | 0.687 |
+| **Mathematics** | 0.305 | **+0.226 [0.180, 0.272]** | **−0.180 [−0.205, −0.153]** | +0.075 | 0.689 |
+| Biology | 0.378 | +0.427 [0.392, 0.460] | +0.020 [0.013, 0.027] | +0.150 | 0.686 |
+| Macroeconomics | 0.356 | +0.419 [0.384, 0.453] | +0.013 [0.007, 0.018] | +0.134 | 0.685 |
+| Psychology | 0.386 | +0.416 [0.380, 0.451] | +0.010 [0.005, 0.015] | +0.141 | 0.685 |
+| US history | 0.382 | +0.413 [0.377, 0.448] | +0.006 [0.001, 0.011] | +0.141 | 0.681 |
+| World history | 0.387 | +0.412 [0.376, 0.447] | +0.006 [0.002, 0.009] | +0.139 | 0.685 |
+
+**Reading.** By the rule fixed before training, mathematics explains part of the gap. Leaving it out shrank the gap a lot, and no
+other subject did. More than half remains, and why is not known. This test cannot separate mathematics' high error rate
+from its numeric content.
 
 ## Experiment 3: limited review budgets (post hoc)
 

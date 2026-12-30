@@ -16,6 +16,7 @@
 | Experiment 1, cross-model errors | Done (post hoc) |
 | Experiment 2, numeric formatting | Done: subgroup analysis (exploratory) and 100 fresh questions (new experiment) |
 | Experiment 3, review budgets | Done (post hoc) |
+| Follow-up, Qwen's probe without mathematics | Done (post hoc): mathematics explains part of the numeric gap. In `RESULTS.md` and the guide; not yet in the report or README |
 
 ## Smoke findings (Apple M4 Max, MPS, float32)
 
@@ -30,5 +31,5 @@
 
 ## Next
 
-- Not done: deploying the demo, retraining Qwen's probe without mathematics (the suggested follow-up), rotating option order.
+- Not done: deploying the demo, rotating option order.
 - The demo shows pilot results only.

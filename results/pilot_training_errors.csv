@@ -1,0 +1,17 @@
+model,scope,group,n,error_rate
+qwen,subject,high_school_biology,170,0.305882
+qwen,subject,high_school_macroeconomics,170,0.411765
+qwen,subject,high_school_mathematics,170,0.670588
+qwen,subject,high_school_psychology,170,0.264706
+qwen,subject,high_school_us_history,170,0.282353
+qwen,subject,high_school_world_history,170,0.258824
+smol,subject,high_school_biology,170,0.458824
+smol,subject,high_school_macroeconomics,170,0.670588
+smol,subject,high_school_mathematics,170,0.676471
+smol,subject,high_school_psychology,170,0.458824
+smol,subject,high_school_us_history,170,0.452941
+smol,subject,high_school_world_history,170,0.429412
+qwen,numeric,False,872,0.318807
+qwen,numeric,True,148,0.641892
+smol,numeric,False,872,0.495413
+smol,numeric,True,148,0.695946

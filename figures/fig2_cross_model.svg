@@ -306,15 +306,47 @@ L 382.851841 176.197874
 " style="fill: none; stroke: #b5b5b5; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_11">
+    <g id="patch_5">
+     <path d="M 246.278179 149.879864 
+L 277.004429 149.879864 
+L 277.004429 140.759864 
+L 246.278179 140.759864 
+z
+" style="fill: #ffffff"/>
+    </g>
     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #222222" x="261.641304" y="147.397989" transform="rotate(-0 261.641304 147.397989)">+0.092</text>
    </g>
    <g id="text_12">
+    <g id="patch_6">
+     <path d="M 254.234744 111.880055 
+L 284.960994 111.880055 
+L 284.960994 102.760055 
+L 254.234744 102.760055 
+z
+" style="fill: #ffffff"/>
+    </g>
     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #222222" x="269.597869" y="109.39818" transform="rotate(-0 269.597869 109.39818)">+0.037</text>
    </g>
    <g id="text_13">
+    <g id="patch_7">
+     <path d="M 291.252649 73.880246 
+L 321.978899 73.880246 
+L 321.978899 64.760246 
+L 291.252649 64.760246 
+z
+" style="fill: #ffffff"/>
+    </g>
     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #222222" x="306.615774" y="71.398371" transform="rotate(-0 306.615774 71.398371)">+0.096</text>
    </g>
    <g id="text_14">
+    <g id="patch_8">
+     <path d="M 288.397987 35.880438 
+L 319.124237 35.880438 
+L 319.124237 26.760438 
+L 288.397987 26.760438 
+z
+" style="fill: #ffffff"/>
+    </g>
     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #222222" x="303.761112" y="33.398563" transform="rotate(-0 303.761112 33.398563)">+0.082</text>
    </g>
    <g id="text_15">
@@ -322,7 +354,7 @@ L 382.851841 176.197874
    </g>
   </g>
   <g id="axes_2">
-   <g id="patch_5">
+   <g id="patch_9">
     <path d="M 392.543841 176.197874 
 L 612.654192 176.197874 
 L 612.654192 16.598678 
@@ -555,30 +587,62 @@ L 569.174629 39.398563
 L 444.334512 16.598678 
 " clip-path="url(#pbf71c18385)" style="fill: none; stroke-dasharray: 3,3; stroke-dashoffset: 0; stroke: #5a5a5a"/>
    </g>
-   <g id="patch_6">
+   <g id="patch_10">
     <path d="M 392.543841 176.197874 
 L 392.543841 16.598678 
 " style="fill: none; stroke: #b5b5b5; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_7">
+   <g id="patch_11">
     <path d="M 392.543841 176.197874 
 L 612.654192 176.197874 
 " style="fill: none; stroke: #b5b5b5; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_24">
+    <g id="patch_12">
+     <path d="M 477.462715 148.879864 
+L 501.485215 148.879864 
+L 501.485215 139.759864 
+L 477.462715 139.759864 
+z
+" style="fill: #ffffff"/>
+    </g>
     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #222222" x="489.473965" y="146.397989" transform="rotate(-0 489.473965 146.397989)">0.570</text>
    </g>
    <g id="text_25">
+    <g id="patch_13">
+     <path d="M 440.023887 110.880055 
+L 464.046387 110.880055 
+L 464.046387 101.760055 
+L 440.023887 101.760055 
+z
+" style="fill: #ffffff"/>
+    </g>
     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #222222" x="452.035137" y="108.39818" transform="rotate(-0 452.035137 108.39818)">0.512</text>
    </g>
    <g id="text_26">
+    <g id="patch_14">
+     <path d="M 552.188885 72.880246 
+L 576.211385 72.880246 
+L 576.211385 63.760246 
+L 552.188885 63.760246 
+z
+" style="fill: #ffffff"/>
+    </g>
     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #222222" x="564.200135" y="70.398371" transform="rotate(-0 564.200135 70.398371)">0.685</text>
    </g>
    <g id="text_27">
+    <g id="patch_15">
+     <path d="M 524.247818 34.880438 
+L 548.270318 34.880438 
+L 548.270318 25.760438 
+L 524.247818 25.760438 
+z
+" style="fill: #ffffff"/>
+    </g>
     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #222222" x="536.259068" y="32.398563" transform="rotate(-0 536.259068 32.398563)">0.642</text>
    </g>
    <g id="text_28">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #222222" x="392.543841" y="10.598678" transform="rotate(-0 392.543841 10.598678)">533 questions where only one model is wrong</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #222222" x="392.543841" y="10.598678" transform="rotate(-0 392.543841 10.598678)">533 questions: only one model wrong</text>
    </g>
   </g>
   <g id="legend_1">

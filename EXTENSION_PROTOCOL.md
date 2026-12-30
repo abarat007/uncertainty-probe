@@ -105,3 +105,4 @@ Added after the results above had been seen. None replaces a planned analysis.
   where the model kept the same letter was added.
 - **Experiment 2B, examples.** Chosen by rule: largest fall, median and largest rise in probe risk after spelling out.
 - **Pilot table.** Intervals for each method's own AUROC were added for the report. The AUROCs match the pilot exactly.
+- **Training error rates.** `results/pilot_training_errors.csv` was added to interpret Experiment 2. It uses training labels only.

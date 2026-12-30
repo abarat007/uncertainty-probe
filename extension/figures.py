@@ -27,6 +27,7 @@ STYLE = {
     "surface": ("#8a8a8a", "*", "Surface features"),
 }
 INK, MUTED = "#222222", "#5a5a5a"
+BOX = {"facecolor": "white", "edgecolor": "none", "pad": 0.6}  # keeps values readable over lines
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#b5b5b5",
                      "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED, "text.color": INK, "axes.titlelocation": "left",
                      "axes.titlesize": 10, "axes.grid": True, "grid.color": "#e9e9e9", "grid.linewidth": 0.6, "axes.axisbelow": True,
@@ -59,6 +60,7 @@ def dot(ax, y, row, method, value="estimate", low="lower", high="upper", label=N
         textcoords="offset points",
         ha="center",
         fontsize=8,
+        bbox=BOX,
     )
 
 
@@ -72,7 +74,7 @@ def performance() -> None:
         ax.axvline(0.5, color=MUTED, lw=1, ls=(0, (3, 3)))
         ax.set(
             title=title,
-            xlabel="Macro AUROC on ten unseen subjects (dashed: chance)",
+            xlabel="Macro AUROC (dashed: chance)",
             xlim=(0.44, 0.76),
             ylim=(-0.6, 7.7),
         )
@@ -99,6 +101,7 @@ def cross_model() -> None:
             textcoords="offset points",
             ha="center",
             fontsize=8,
+            bbox=BOX,
         )
         dot(b, i, dis[(dis.model == model) & (dis.method == method)].iloc[0], method, "macro_auroc")
     a.plot([], [], "o", color=INK, label="own errors")
@@ -107,7 +110,7 @@ def cross_model() -> None:
     a.set_yticks(range(4), names)
     a.set(title="All 1,446 questions", xlabel="Macro AUROC", xlim=(0.48, 0.74), ylim=(-0.6, 3.6))
     b.set(
-        title="533 questions where only one model is wrong",
+        title="533 questions: only one model wrong",
         xlabel="Macro AUROC for own errors (95% interval)",
         xlim=(0.42, 0.76),
     )

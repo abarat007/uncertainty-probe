@@ -26,10 +26,6 @@ Macro AUROC on 1,446 questions from ten held-out subjects (0.5 is chance; higher
 So the error signal survives subject shift, but these linear probes show no clear gain over what the output scores
 already reveal. Intervals are 95% paired bootstrap intervals, conditional on the fitted models and these subjects.
 
-![Paired differences on held-out subjects](report/figures/fig2_differences.png)
-
-What the methods get wrong, case by case: [error audit](report/error_audit.md).
-
 Progress and next steps: [STATUS.md](STATUS.md).
 
 ## Design in brief
@@ -68,5 +64,4 @@ uv run uncertainty report                 # needs only saved files
 uv run python scripts/verify_artifacts.py
 ```
 
-Runs on Apple Silicon (MPS), CUDA or CPU. Question text, activations and logs stay in `data/` and `artifacts/`,
-which Git ignores.
+Runs on Apple Silicon (MPS), CUDA or CPU. Question text, activations and logs stay in `data/` and `artifacts/`.

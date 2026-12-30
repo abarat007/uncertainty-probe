@@ -149,10 +149,10 @@ def run_evaluate(run: Path, data: Path, cfg: dict) -> None:
                 if len(d):
                     rows += E.metric_rows(d, name, split, subset, cfg)
             label = "all_heldout" if split == "ood_test" else "source"
-            contrasts += E.contrast_rows(part, name, split, label, cfg, gates[name]["pass"])
+            contrasts += E.contrast_rows(part, name, split, label, cfg, gates[name])
         # sensitivity: the four subjects named in the original specification
         first4 = ood[ood.subject.isin(original)]
-        contrasts += E.contrast_rows(first4, name, "ood_test", "original_four", cfg, gates[name]["pass"])
+        contrasts += E.contrast_rows(first4, name, "ood_test", "original_four", cfg, gates[name])
         fitted = load_models(run / "fits" / f"{name}.npz")
         obs, feats = load_cache(run / "cache" / name, frame.item_id.tolist())
         mask = (frame.split == "ood_test").to_numpy()

@@ -59,6 +59,7 @@ def add_output_features(obs: pd.DataFrame) -> pd.DataFrame:
         out[f"centred_logit_{i}"] = logits[:, i] - logits.mean(1)
         out[LETTER[i]] = (obs.predicted_index == i).astype(float)
     out["verbal_risk"] = 1 - obs.parsed_percent / 100
+    out["weighted_risk"] = 1 - obs.weighted_percent / 100
     return out
 
 
@@ -157,7 +158,7 @@ def fit_detectors(obs: pd.DataFrame, feats: dict[int, np.ndarray], y: np.ndarray
     valid = obs.verbal_risk.notna().to_numpy()
     record["verbal_train_coverage"] = float(valid.mean())
     record["verbal_train_mean_risk"] = float(obs.verbal_risk.mean()) if valid.any() else 0.5
-    for name, column, mask in (("verbal_recal", "verbal_risk", valid), ("max_recal", "max_risk", np.full(len(y), True)),
+    for name, column, mask in (("verbal_recal", "verbal_risk", valid), ("weighted_recal", "weighted_risk", np.full(len(y), True)), ("max_recal", "max_risk", np.full(len(y), True)),
                                ("p_false_recal", "p_false", np.full(len(y), True))):  # fmt: skip
         if len(np.unique(y[mask])) == 2:
             models[name] = fit_logistic(obs.loc[mask, [column]].to_numpy(), y[mask], 1.0)
@@ -201,10 +202,10 @@ def predict(
     out = obs[["model", "item_id", "subject", "split", "predicted_index"]].copy()
     out["verbal_valid"] = obs.verbal_risk.notna()
     out["prevalence"] = models["prevalence"]["rate"]
-    out["verbal"] = obs.verbal_risk
+    out["verbal"], out["weighted"] = obs.verbal_risk, obs.weighted_risk
     out["verbal_filled"] = obs.verbal_risk.fillna(verbal_fill)
     out["max_prob"], out["margin"], out["entropy"] = obs.max_risk, obs.margin_risk, obs.entropy_risk
-    out["p_false"] = obs.p_false
+    out["p_false"], out["number_mass"] = obs.p_false, obs.number_mass
     probe_score = score(models["probe"], feats[models["probe"]["layer"]])
     output_score = score(models["output_only"], obs[OUTPUT].to_numpy(np.float64))
     out["surface"] = sigmoid(score(models["surface"], obs[SURFACE].to_numpy(np.float64)))
@@ -214,6 +215,7 @@ def predict(
         out["output_stack"] = sigmoid(score(models["stack_output"], output_score[:, None]))
     for name, column in (
         ("verbal_recal", "verbal_risk"),
+        ("weighted_recal", "weighted_risk"),
         ("max_recal", "max_risk"),
         ("p_false_recal", "p_false"),
     ):

@@ -97,7 +97,7 @@ def audit(adapter: Adapter, dev: pd.DataFrame, out: Path) -> dict:
     hooks_left = sum(len(b._forward_hooks) for b in adapter.blocks)
     assert hooks_left == 0
 
-    rows, seconds = [], np.zeros(3)
+    rows, seconds = [], np.zeros(4)
     for item in dev.itertuples():
         t0 = time.perf_counter()
         a = adapter.decide(item.question, item.choices)
@@ -105,11 +105,13 @@ def audit(adapter: Adapter, dev: pd.DataFrame, out: Path) -> dict:
         raw = adapter.verbal_confidence(item.question, item.choices, a["predicted_index"])
         t2 = time.perf_counter()
         p_false, mass = adapter.self_check(item.question, item.choices, a["predicted_index"])
-        seconds += [t1 - t0, t2 - t1, time.perf_counter() - t2]
+        t3 = time.perf_counter()
+        expected, number_mass = adapter.weighted_confidence(item.question, item.choices, a["predicted_index"])
+        seconds += [t1 - t0, t2 - t1, t3 - t2, time.perf_counter() - t3]
         value, status = P.parse_confidence(raw)
         rows.append({"item_id": item.item_id, "tokens": a["token_count"], "choice": P.LETTERS[a["predicted_index"]],
                      "correct": bool(a["predicted_index"] == item.answer), "max_prob": round(float(a["probs"].max()), 4),
-                     "candidate_mass": round(a["candidate_mass"], 4), "raw_confidence": raw, "status": status,
+                     "candidate_mass": round(a["candidate_mass"], 4), "raw_confidence": raw, "weighted": round(expected, 3), "number_mass": round(number_mass, 4), "status": status,
                      "p_false": round(p_false, 4), "true_false_mass": round(mass, 4)})  # fmt: skip
     table = pd.DataFrame(rows)
     result = {
@@ -118,7 +120,7 @@ def audit(adapter: Adapter, dev: pd.DataFrame, out: Path) -> dict:
         "true_false_lead": adapter.tf_lead, "true_false_ids": adapter.tf_ids, "hook_max_gap": gaps,
         "normed_final_gap": normed_gap, "seconds_per_pass": (seconds / len(dev)).round(4).tolist(),
         "seconds_per_question": round(float(seconds.sum() / len(dev)), 3),
-        "accuracy": float(table.correct.mean()), "parse_rate": float((table.status == "ok").mean()),
+        "accuracy": float(table.correct.mean()), "weighted_values": table.weighted.tolist(), "min_number_mass": float(table.number_mass.min()), "parse_rate": float((table.status == "ok").mean()),
         "reports": table.raw_confidence.value_counts().to_dict(), "letters": table.choice.value_counts().to_dict(),
         "min_candidate_mass": float(table.candidate_mass.min()), "median_candidate_mass": float(table.candidate_mass.median()),
         "example_prompt": adapter.decide(first.question, first.choices)["prompt"],

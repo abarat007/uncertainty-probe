@@ -91,7 +91,7 @@ def cmd_smoke(args, cfg):
         hours = (load + r["seconds_per_question"] * total) / 3600 * 1.3
         print(f"\n== {name} on {r['device']} {r['dtype']}: load {load:.0f}s, {r['seconds_per_question']}s/question, "
               f"estimated full run {hours * 60:.0f} min (+30% margin)")  # fmt: skip
-        for key in ("layers", "letter_lead", "hook_max_gap", "normed_final_gap", "accuracy", "parse_rate", "reports",
+        for key in ("layers", "letter_lead", "hook_max_gap", "normed_final_gap", "accuracy", "parse_rate", "reports", "weighted_values", "min_number_mass", "seconds_per_pass",
                     "letters", "min_candidate_mass", "median_candidate_mass"):  # fmt: skip
             print(f"   {key}: {r[key]!r}")
         del adapter

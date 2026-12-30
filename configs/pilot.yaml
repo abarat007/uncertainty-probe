@@ -46,3 +46,4 @@ evaluate:
   min_per_class: 10
   overall_parse_gate: 0.90
   subject_parse_gate: 0.80
+  collapse_share: 0.90   # literal report is labelled collapsed if one number reaches this share

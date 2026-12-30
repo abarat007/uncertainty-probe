@@ -24,7 +24,7 @@ def synthetic(n=240, seed=0):
     obs = pd.DataFrame({
         "model": "m", "item_id": [f"i{k}" for k in range(n)], "subject": np.tile(["a", "b", "c"], n // 3), "split": "train",
         "predicted_index": logits.argmax(1), **{f"logit_{i}": logits[:, i] for i in range(4)},
-        **{f"prob_{i}": p[:, i] for i in range(4)}, "candidate_mass": rng.random(n), "p_false": rng.random(n),
+        **{f"prob_{i}": p[:, i] for i in range(4)}, "candidate_mass": rng.random(n), "p_false": rng.random(n), "weighted_percent": 100 * rng.random(n), "number_mass": 1.0,
         "parsed_percent": rng.choice([80.0, 90.0, np.nan], n), "stem_chars": rng.integers(10, 99, n),
         "option_chars": rng.integers(10, 99, n), "token_count": rng.integers(10, 99, n),
     })  # fmt: skip

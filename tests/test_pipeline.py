@@ -61,11 +61,28 @@ def test_fitting_never_needs_test_labels(run):
 
 
 def test_verdict_rules():
-    assert verdict(0.01, 0.1, True, "primary") == "favours_method"
-    assert verdict(-0.1, -0.01, True, "primary") == "favours_comparator"
-    assert verdict(-0.1, 0.1, True, "primary") == "uncertain"
-    assert verdict(0.01, 0.1, False, "primary") == "inconclusive_quality_gate"
+    assert verdict(0.01, 0.1, True, "co_primary") == "favours_method"
+    assert verdict(-0.1, -0.01, True, "co_primary") == "favours_comparator"
+    assert verdict(-0.1, 0.1, True, "co_primary") == "uncertain"
+    assert verdict(0.01, 0.1, False, "co_primary") == "inconclusive_quality_gate"
     assert verdict(0.01, 0.1, True, "secondary") == "exploratory_favours_method"
+    assert verdict(0.01, 0.1, True, "co_primary", collapsed=True) == "favours_method_vs_collapsed_report"
+
+
+def test_collapsed_literal_report_is_flagged(run):
+    from uncertainty.evaluate import contrast_rows, quality_gates
+
+    cfg = read_json(run / "run.json")["config"]
+    s = pd.read_parquet(run / "scored.parquet")
+    d = s[(s.model == "qwen") & (s.split == "ood_test")].assign(
+        verbal=0.0, verbal_filled=0.0, verbal_valid=True
+    )
+    gates = quality_gates(d, cfg) | {"probe_vs_verbal_ok": True, "probe_vs_weighted_ok": True}
+    assert gates["literal_collapsed"]
+    rows = {r["contrast"]: r for r in contrast_rows(d, "qwen", "ood_test", "all_heldout", cfg, gates)}
+    assert rows["probe_vs_verbal"]["auroc_comparator"] == 0.5
+    assert rows["probe_vs_verbal"]["status"].endswith("vs_collapsed_report")
+    assert "collapsed" not in rows["probe_vs_weighted"]["status"]
 
 
 def test_verifier_passes_then_catches_tampering(run):

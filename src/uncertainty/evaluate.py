@@ -8,15 +8,17 @@ import pandas as pd
 from . import metrics as M
 from .fit import score
 
-ALWAYS = ["max_prob", "margin", "entropy", "p_false", "surface", "output_only", "probe", "output_stack", "combined",
+ALWAYS = ["weighted", "weighted_recal", "max_prob", "margin", "entropy", "p_false", "surface", "output_only", "probe", "output_stack", "combined",
           "prevalence", "max_recal", "p_false_recal"]  # fmt: skip
 VERBAL = ["verbal", "verbal_recal"]
-PROBABILITIES = {"prevalence", "verbal", "max_prob", "p_false", "surface", "output_only", "probe", "output_stack",
+PROBABILITIES = {"weighted", "weighted_recal", "prevalence", "verbal", "max_prob", "p_false", "surface", "output_only", "probe", "output_stack",
                  "combined", "max_recal", "p_false_recal", "verbal_recal"}  # fmt: skip
 
 # (name, role, method, comparator, rows)
 CONTRASTS = [
-    ("probe_vs_verbal", "primary", "probe", "verbal", "valid_report"),
+    ("probe_vs_weighted", "co_primary", "probe", "weighted", "all"),
+    ("probe_vs_verbal", "co_primary", "probe", "verbal", "valid_report"),
+    ("weighted_vs_verbal", "secondary", "weighted", "verbal", "valid_report"),
     ("probe_vs_max_prob", "key_secondary", "probe", "max_prob", "all"),
     ("combined_vs_output", "key_secondary", "combined", "output_stack", "all"),
     ("probe_vs_p_false", "secondary", "probe", "p_false", "all"),
@@ -75,6 +77,10 @@ def quality_gates(ood: pd.DataFrame, cfg: dict) -> dict:
     coverage_ok = (
         ood.verbal_valid.mean() >= e["overall_parse_gate"] and (by_subject >= e["subject_parse_gate"]).all()
     )
+    all_counts = (
+        ood.groupby("subject").y.agg(["sum", "size"]).reindex(cfg["subjects"]["heldout"], fill_value=0)
+    )
+    enough = np.minimum(all_counts["sum"], all_counts["size"] - all_counts["sum"]).min() >= e["min_per_class"]
     shares = valid.verbal.value_counts(normalize=True)
     return {
         "coverage": float(ood.verbal_valid.mean()),
@@ -83,24 +89,31 @@ def quality_gates(ood: pd.DataFrame, cfg: dict) -> dict:
         "subjects_below_class_minimum": thin,
         "distinct_reports": int(len(shares)),
         "modal_report_share": float(shares.iloc[0]) if len(shares) else float("nan"),
-        "pass": bool(coverage_ok and not thin),
+        "median_number_mass": float(ood.number_mass.median()),
+        "literal_collapsed": bool(len(shares) and shares.iloc[0] >= e["collapse_share"]),
+        "probe_vs_verbal_ok": bool(coverage_ok and not thin),
+        "probe_vs_weighted_ok": bool(enough),
     }
 
 
-def verdict(lower: float, upper: float, gate_ok: bool, role: str) -> str:
+def verdict(lower: float, upper: float, gate_ok: bool, role: str, collapsed: bool = False) -> str:
     if np.isnan(lower):
         return "undefined"
-    if role == "primary" and not gate_ok:
+    if role == "co_primary" and not gate_ok:
         return "inconclusive_quality_gate"
     direction = "favours_method" if lower > 0 else "favours_comparator" if upper < 0 else "uncertain"
-    return direction if role == "primary" else f"exploratory_{direction}"
+    if role != "co_primary":
+        return f"exploratory_{direction}"
+    return f"{direction}_vs_collapsed_report" if collapsed else direction
 
 
 def contrast_rows(
-    frame: pd.DataFrame, model: str, split: str, subset: str, cfg: dict, gate_ok: bool
+    frame: pd.DataFrame, model: str, split: str, subset: str, cfg: dict, gates: dict
 ) -> list[dict]:
     rows = []
     for name, role, a, b, need in CONTRASTS:
+        if role == "co_primary" and subset != "all_heldout":
+            role = "sensitivity"  # confirmatory only on the full held-out set
         if a not in frame or b not in frame:
             continue
         d = frame[frame.verbal_valid] if need == "valid_report" else frame
@@ -112,18 +125,20 @@ def contrast_rows(
                      "auroc_method": M.macro_auroc(d.y, d[a], d.subject),
                      "auroc_comparator": M.macro_auroc(d.y, d[b], d.subject),
                      "delta": r["delta"], "lower": r["lower"], "upper": r["upper"], "draws": r["draws"],
-                     "n_subjects": len(r["subjects"]), "status": verdict(r["lower"], r["upper"], gate_ok, role)})  # fmt: skip
+                     "n_subjects": len(r["subjects"]), "status": verdict(r["lower"], r["upper"], gates.get(f"{name}_ok", True), role, b == "verbal" and gates["literal_collapsed"])})  # fmt: skip
     return rows
 
 
 def training_variability(ood: pd.DataFrame, probe_x: np.ndarray, resamples: dict) -> dict:
-    """Spread of the primary difference when the probe is refit on resampled training data."""
-    valid = ood.verbal_valid.to_numpy()
-    d, x = ood[valid], np.asarray(probe_x, np.float64)[valid]
-    verbal = M.macro_auroc(d.y, d.verbal, d.subject)
-    deltas = []
-    for coef, intercept in zip(resamples["coef"], resamples["intercept"], strict=True):
-        flat = {"mean": 0.0, "scale": 1.0, "coef": coef, "intercept": intercept}
-        deltas.append(M.macro_auroc(d.y, score(flat, x), d.subject) - verbal)
-    low, mid, high = np.percentile(deltas, [2.5, 50, 97.5])
-    return {"refits": len(deltas), "p2.5": float(low), "median": float(mid), "p97.5": float(high)}
+    """Spread of both co-primary differences when the probe is refit on resampled training data."""
+    probe_x, out = np.asarray(probe_x, np.float64), {}
+    for comparator, mask in (("weighted", np.full(len(ood), True)), ("verbal", ood.verbal_valid.to_numpy())):
+        d, x = ood[mask], probe_x[mask]
+        reference = M.macro_auroc(d.y, d[comparator], d.subject)
+        deltas = []
+        for coef, intercept in zip(resamples["coef"], resamples["intercept"], strict=True):
+            flat = {"mean": 0.0, "scale": 1.0, "coef": coef, "intercept": intercept}
+            deltas.append(M.macro_auroc(d.y, score(flat, x), d.subject) - reference)
+        low, mid, high = np.percentile(deltas, [2.5, 50, 97.5])
+        out[f"probe_vs_{comparator}"] = {"refits": len(deltas), "p2.5": low, "median": mid, "p97.5": high}
+    return out

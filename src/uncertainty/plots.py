@@ -15,20 +15,23 @@ from . import metrics as M  # noqa: E402
 INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 STYLE = {  # colour follows the method in every figure
     "probe": ("#257de0", "Probe", "o"),
-    "verbal": ("#f47230", "Verbal confidence", "s"),
+    "verbal": ("#f47230", "Literal confidence", "s"),
     "max_prob": ("#00b894", "Max probability", "^"),
     "combined": ("#f2a600", "Combined", "D"),
+    "weighted": ("#ee7fac", "Weighted confidence", "v"),
 }
 NAMES = {"qwen": "Qwen2.5-1.5B-Instruct", "smol": "SmolLM2-1.7B-Instruct"}
 CONTRAST_LABELS = {
-    "probe_vs_verbal": "Probe − verbal confidence (primary)",
+    "probe_vs_weighted": "Probe − weighted confidence (co-primary)",
+    "probe_vs_verbal": "Probe − literal confidence (co-primary)",
+    "weighted_vs_verbal": "Weighted − literal confidence",
     "probe_vs_max_prob": "Probe − max probability",
     "combined_vs_output": "Combined − output features",
     "probe_vs_p_false": "Probe − P(False) self-check",
     "probe_vs_output_only": "Probe − output-only model",
-    "max_prob_vs_verbal": "Max probability − verbal",
+    "max_prob_vs_verbal": "Max probability − literal",
     "probe_vs_surface": "Probe − surface control",
-    "probe_vs_verbal_filled": "Probe − verbal (invalid filled)",
+    "probe_vs_verbal_filled": "Probe − literal (invalid filled)",
 }
 plt.rcParams.update({
     "font.family": "sans-serif", "font.size": 9, "axes.edgecolor": AXIS, "axes.labelcolor": MUTED,
@@ -88,13 +91,16 @@ def differences(contrasts, out: Path, note=""):
     d = contrasts[(contrasts.split == "ood_test") & (contrasts.subjects == "all_heldout")]
     models = list(dict.fromkeys(d.model))
     names = [c for c in CONTRAST_LABELS if c in set(d.contrast)][::-1]
-    fig, axes = _panels(len(models), height=3.8)
+    fig, axes = _panels(len(models), height=4.4)
     for ax, model in zip(axes[0], models, strict=True):
         rows = d[d.model == model].set_index("contrast")
         for i, name in enumerate(names):
             if name not in rows.index:
                 continue
-            r, colour = rows.loc[name], STYLE["probe"][0] if name == "probe_vs_verbal" else MUTED
+            r, colour = (
+                rows.loc[name],
+                STYLE["probe"][0] if name in ("probe_vs_weighted", "probe_vs_verbal") else MUTED,
+            )
             ax.plot([r.lower, r.upper], [i, i], color=colour, lw=2, solid_capstyle="round")
             ax.scatter(r.delta, i, s=48, color=colour, zorder=3, edgecolors="white", linewidths=1.5)
         ax.axvline(0, color=INK, lw=1)
@@ -106,7 +112,7 @@ def differences(contrasts, out: Path, note=""):
 
 
 def reliability_plot(frames: dict, out: Path, note=""):
-    methods = ["probe", "verbal", "max_prob"]
+    methods = ["probe", "verbal", "max_prob", "weighted"]
     fig, axes = _panels(len(frames), height=5.2, rows=2, ratios=[3, 1.3])
     for j, (model, frame) in enumerate(frames.items()):
         d = frame[(frame.split == "ood_test") & frame.verbal_valid]
@@ -119,7 +125,7 @@ def reliability_plot(frames: dict, out: Path, note=""):
             top.plot([r["mean_risk"] for r in full], [r["error_rate"] for r in full], color=colour, lw=2,
                      marker=marker, ms=6, label=label)  # fmt: skip
             low.bar(
-                np.arange(10) / 10 + 0.022 + k * 0.028, [r["count"] for r in table], width=0.024, color=colour
+                np.arange(10) / 10 + 0.017 + k * 0.022, [r["count"] for r in table], width=0.018, color=colour
             )
         top.set(
             title=f"{NAMES.get(model, model)}\nn = {len(d)} valid-report questions", ylim=(0, 1), xlim=(0, 1)

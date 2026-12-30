@@ -22,6 +22,7 @@ def observe(adapter, item, run_id: str) -> tuple[dict, dict]:
     a = adapter.decide(item.question, item.choices)
     raw = adapter.verbal_confidence(item.question, item.choices, a["predicted_index"])
     p_false, tf_mass = adapter.self_check(item.question, item.choices, a["predicted_index"])
+    expected, number_mass = adapter.weighted_confidence(item.question, item.choices, a["predicted_index"])
     value, status = parse_confidence(raw)
     row = {
         "run_id": run_id, "model": adapter.name, "item_id": item.item_id, "subject": item.subject,
@@ -32,7 +33,7 @@ def observe(adapter, item, run_id: str) -> tuple[dict, dict]:
         **{f"prob_{i}": float(a["probs"][i]) for i in range(4)},
         "candidate_mass": a["candidate_mass"], "raw_confidence": raw,
         "parsed_percent": np.nan if value is None else float(value), "parse_status": status,
-        "p_false": p_false, "true_false_mass": tf_mass,
+        "weighted_percent": expected, "number_mass": number_mass, "p_false": p_false, "true_false_mass": tf_mass,
     }  # fmt: skip
     return row, a["features"]
 

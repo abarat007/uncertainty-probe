@@ -36,6 +36,14 @@ class Adapter:
         ends |= set(configured) if isinstance(configured, list) else {configured}
         self.stop_ids = {e for e in ends if e is not None}
 
+        self.digit_lead, self.digit_ids = P.single_token_labels(
+            self.tokenizer, check, [str(d) for d in range(10)]
+        )
+        spelled = P.encode(self.tokenizer, check + self.digit_lead + "100")[-3:]
+        assert spelled == [self.digit_ids[1], self.digit_ids[0], self.digit_ids[0]], (
+            "numbers must be digit by digit"
+        )
+
     @property
     def layer_paths(self) -> list[str]:
         return [f"model.layers.{i}" for i in self.layers]
@@ -86,6 +94,45 @@ class Adapter:
             new.append(token)
             ids, cache = torch.tensor([[token]], device=self.device), out.past_key_values
         return self.tokenizer.decode(new, skip_special_tokens=True)
+
+    @torch.inference_mode()
+    def weighted_confidence(self, question: str, choices: list[str], index: int) -> tuple[float, float]:
+        """Mean of 0-100 weighted by the probability of the model replying with each integer and then stopping.
+
+        Same prompt as the literal report. All 101 replies share prefixes, so they are scored exactly in one pass
+        as a tree: every appended digit attends to the prompt, its own earlier digits and itself, nothing else.
+        Returns (expected percent, total probability of those 101 replies before renormalising).
+        """
+        text = (
+            self._after_answer(P.question_messages(question, choices), index, P.CONFIDENCE) + self.digit_lead
+        )
+        prompt = P.encode(self.tokenizer, text)
+        n, names = len(prompt), [str(v) for v in range(101)]
+        where = {
+            name: n + i for i, name in enumerate(names)
+        }  # node "87" holds the digit 7 whose parent is "8"
+        ids = torch.tensor([prompt + [self.digit_ids[int(name[-1])] for name in names]], device=self.device)
+        allowed = torch.ones(n + 101, n + 101, dtype=torch.bool).tril()
+        allowed[n:, n:] = False
+        for name in names:
+            for k in range(1, len(name) + 1):
+                allowed[where[name], where[name[:k]]] = True
+        dtype = self.model.dtype
+        mask = torch.zeros(allowed.shape, dtype=dtype).masked_fill(~allowed, torch.finfo(dtype).min)
+        position = torch.tensor([[*range(n), *(n + len(name) - 1 for name in names)]], device=self.device)
+        logits = self.model(input_ids=ids, attention_mask=mask[None, None].to(self.device), position_ids=position,
+                            use_cache=False, logits_to_keep=102).logits[0]  # fmt: skip
+        logp = torch.log_softmax(logits.to("cpu", torch.float32), -1).double()  # row 0 follows the prompt
+        row = {"": 0} | {name: i + 1 for i, name in enumerate(names)}
+        stop = torch.logsumexp(logp[:, sorted(self.stop_ids)], -1)
+        total = [
+            sum(logp[row[v[:k]], self.digit_ids[int(v[k])]] for k in range(len(v))) + stop[row[v]]
+            for v in names
+        ]
+        p = torch.exp(torch.stack(total))
+        if not torch.isfinite(p).all() or p.sum() <= 0:
+            raise FloatingPointError("weighted confidence is undefined")
+        return float((p * torch.arange(101)).sum() / p.sum()), float(p.sum())
 
     @torch.inference_mode()
     def self_check(self, question: str, choices: list[str], index: int) -> tuple[float, float]:

@@ -75,6 +75,21 @@ def test_manual_greedy_loop_matches_generate(adapter):
     assert adapter.verbal_confidence(Q, C, 1) == expected
 
 
+def test_weighted_confidence_matches_scoring_each_reply_separately(adapter):
+    prompt = P.encode(adapter.tokenizer, adapter._after_answer(P.question_messages(Q, C), 1, P.CONFIDENCE))
+    p = []
+    with torch.inference_mode():
+        for value in range(101):
+            reply = P.encode(adapter.tokenizer, str(value))
+            logp = torch.log_softmax(adapter.model(torch.tensor([prompt + reply])).logits[0].double(), -1)
+            steps = sum(logp[len(prompt) - 1 + k, t] for k, t in enumerate(reply))
+            p.append(float(torch.exp(steps) * torch.exp(logp[-1, sorted(adapter.stop_ids)]).sum()))
+    p = np.array(p)
+    expected, mass = adapter.weighted_confidence(Q, C, 1)
+    assert expected == pytest.approx((p * np.arange(101)).sum() / p.sum(), abs=1e-3)
+    assert mass == pytest.approx(p.sum(), rel=1e-4)
+
+
 def test_label_tokens_must_be_single(adapter):
     with pytest.raises(ValueError):
         P.single_token_labels(adapter.tokenizer, "x", ("AB", "CD"))

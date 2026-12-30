@@ -1,14 +1,16 @@
 # Status
 
-**Real results: none yet.**
+**The pilot run is complete.** Results are in `report/results.csv` and summarised in the README.
 
 | Stage | State |
 |---|---|
 | Code, splits, offline tests | Done: 51 tests pass; offline smoke run passes on fabricated data |
 | Real-checkpoint smoke test (24 dev questions) | Done for both models |
 | Protocol freeze | Done, with weighted and literal confidence as co-primary comparators |
-| Extraction | Running locally, about 1.6 hours for both models |
-| Fitting, evaluation, report | Not started |
+| Extraction | Done locally: 2,646 questions per model, 76 minutes in total, no cost |
+| Fitting | Done; permutation control explained before test labels were opened |
+| Evaluation, figures | Done once; all 71 checks in `scripts/verify_artifacts.py` pass |
+| Error audit, written report | Not started |
 
 ## Smoke findings (Apple M4 Max, MPS, float32)
 
@@ -23,5 +25,4 @@
 
 ## Next
 
-If extraction is interrupted, rerun `uv run uncertainty extract --model qwen --resume` (then `--model smol`); finished
-shards are verified and skipped. Then run `fit`, `evaluate`, `report` and `scripts/verify_artifacts.py`.
+Error audit (high-confidence errors and correct answers the probe flagged), then the written report.

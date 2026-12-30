@@ -4,7 +4,31 @@ A small, reproducible interpretability study. Just before a language model answe
 linear probe on its internal state predict that the answer will be wrong? Does it do so better than the model's own
 stated confidence, on subjects the probe never saw? And does it add anything beyond the answer probabilities?
 
-**Status:** see [STATUS.md](STATUS.md). No results are reported until the protocol is frozen and the full run is done.
+## Results
+
+Macro AUROC on 1,446 questions from ten held-out subjects (0.5 is chance; higher is better at ranking errors):
+
+| Method | Qwen2.5-1.5B | SmolLM2-1.7B |
+|---|---|---|
+| Literal stated confidence | 0.500 | 0.492 |
+| Weighted stated confidence | 0.528 | 0.499 |
+| Max answer probability (no training) | 0.698 | 0.643 |
+| Output-only model | 0.697 | 0.650 |
+| **Activation probe** | **0.687** | **0.625** |
+| Combined (output + probe) | 0.701 | 0.652 |
+
+- **The probe beats both kinds of stated confidence** in both models. Against weighted confidence: +0.159 [0.124, 0.195]
+  for Qwen and +0.126 [0.085, 0.166] for SmolLM2. The literal reply had collapsed (at least 97% identical), so that
+  comparison is close to probe versus chance.
+- **The probe did not beat the answer probabilities.** Adding it to the output features changed macro AUROC by +0.003
+  [-0.004, 0.010] and +0.002 [-0.010, 0.013].
+
+So the error signal survives subject shift, but these linear probes show no clear gain over what the output scores
+already reveal. Intervals are 95% paired bootstrap intervals, conditional on the fitted models and these subjects.
+
+![Paired differences on held-out subjects](report/figures/fig2_differences.png)
+
+Progress and next steps: [STATUS.md](STATUS.md).
 
 ## Design in brief
 

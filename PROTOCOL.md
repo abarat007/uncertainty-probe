@@ -45,3 +45,4 @@ the earlier layer. The six added subjects were chosen for topic variety and size
 
 ## Deviations after freeze
 
+- 2026-12-30T03:17:31Z: Wrapped a clipped figure legend and tidied a sample-size label (affects: figure appearance only; no numbers; code 750e3cc94b58)

@@ -94,6 +94,28 @@ combined minus output-only recall.
 Reviewers are assumed to catch every error they see. This is an idealised allocation exercise, not a measurement of human
 reviewers.
 
+## Follow-up: retraining Qwen's probe without mathematics (RQ2)
+
+Written after Experiments 1 to 3 and before any probe below was trained. Post hoc: it reuses the pilot's held-out questions,
+and the idea came from Experiment 2.
+
+- **Question.** Does Qwen's probe rank numeric questions as risky because mathematics was its worst training subject?
+- **Training.** Refit on the training rows of five subjects (850 of 1,020 questions). Block, penalty and all other settings
+  stay as frozen in the pilot. First, refit on all six subjects and confirm that the saved probe's scores are reproduced.
+- **Controls.** Five more refits, each leaving out one other subject, which removes the same number of questions.
+- **Main measure.** Numeric minus other gap in risk percentile, within subject, on the 1,446 held-out questions, computed as
+  in Experiment 2A (pilot value +0.407). Percentiles are used because leaving out mathematics lowers the training error rate.
+- **Interval.** Paired bootstrap within subject for the change from the original gap, with the fitted probes held fixed.
+- **Secondary.** The gap in probe risk (pilot value +0.144) and macro AUROC on all held-out questions.
+
+| Result | Reading |
+|---|---|
+| Gap at most half its original size, and smaller than in all five controls | Supports the mathematics explanation |
+| Smaller than the original and all five controls, but more than half remains | Mathematics explains part of it |
+| Anything else | Explanation not supported |
+
+Leaving out mathematics removes both its high error rate and its numeric content, so this cannot say which one matters.
+
 ## Deviations
 
 Added after the results above had been seen. None replaces a planned analysis.

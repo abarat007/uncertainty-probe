@@ -1,10 +1,10 @@
 # Status
 
-**The pilot run is complete.** Results are summarised in the README; the full tables stay in the local `report/` folder.
+**The pilot and three extensions are complete.** Results are in [RESULTS.md](RESULTS.md).
 
 | Stage | State |
 |---|---|
-| Code, splits, offline tests | Done: 51 tests pass; offline smoke run passes on fabricated data |
+| Code, splits, offline tests | Done; offline smoke run passes on fabricated data |
 | Real-checkpoint smoke test (24 dev questions) | Done for both models |
 | Protocol freeze | Done, with weighted and literal confidence as co-primary comparators |
 | Extraction | Done locally: 2,646 questions per model, 76 minutes in total, no cost |
@@ -12,7 +12,10 @@
 | Evaluation, figures | Done once; all 71 checks in `scripts/verify_artifacts.py` pass |
 | Error audit | Done (post hoc, descriptive); kept in the local `report/` folder |
 | Demo site | Works locally (`site/`) with its redesigned UI; not deployed |
-| Written report | Not started |
+| Extension protocol | Committed before any extension result was computed; later additions are logged in it |
+| Experiment 1, cross-model errors | Done (post hoc) |
+| Experiment 2, numeric formatting | Done: subgroup analysis (exploratory) and 100 fresh questions (new experiment) |
+| Experiment 3, review budgets | Done (post hoc) |
 
 ## Smoke findings (Apple M4 Max, MPS, float32)
 
@@ -27,4 +30,5 @@
 
 ## Next
 
-The written report.
+- Not done: deploying the demo, retraining Qwen's probe without mathematics (the suggested follow-up), rotating option order.
+- The demo shows pilot results only.

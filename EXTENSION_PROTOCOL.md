@@ -96,4 +96,12 @@ reviewers.
 
 ## Deviations
 
-None so far.
+Added after the results above had been seen. None replaces a planned analysis.
+
+- **Experiment 1, question type check.** Qwen's probe ranked its own errors above chance on disagreement questions. Numeric
+  questions are harder for Qwen only, so question type could have caused that. The analysis was repeated without numeric
+  questions, on numeric questions alone, and for the pilot's surface control. Output: `results/exp1_question_type_check.csv`.
+- **Experiment 2B, letter kept.** Reversing the options changed far more answers than expected, so the share of questions
+  where the model kept the same letter was added.
+- **Experiment 2B, examples.** Chosen by rule: largest fall, median and largest rise in probe risk after spelling out.
+- **Pilot table.** Intervals for each method's own AUROC were added for the report. The AUROCs match the pilot exactly.

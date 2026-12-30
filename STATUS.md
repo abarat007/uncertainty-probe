@@ -11,6 +11,7 @@
 | Fitting | Done; permutation control explained before test labels were opened |
 | Evaluation, figures | Done once; all 71 checks in `scripts/verify_artifacts.py` pass |
 | Error audit | Done (post hoc, descriptive); kept in the local `report/` folder |
+| Demo site | Works locally (`site/`); not deployed, UI polish to come |
 | Written report | Not started |
 
 ## Smoke findings (Apple M4 Max, MPS, float32)

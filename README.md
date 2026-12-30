@@ -65,3 +65,15 @@ uv run python scripts/verify_artifacts.py
 ```
 
 Runs on Apple Silicon (MPS), CUDA or CPU. Question text, activations and logs stay in `data/` and `artifacts/`.
+
+## Demo site
+
+A static page in `site/` for exploring the saved held-out results. It runs no model.
+
+```bash
+uv run python scripts/build_site.py       # writes site/data.json from the finished run (ignored by Git)
+node site/test.mjs                        # checks the page's numbers against the published ones
+python3 -m http.server 4173 --directory site
+```
+
+Then open http://localhost:4173.

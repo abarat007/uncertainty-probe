@@ -10,7 +10,8 @@
 | Extraction | Done locally: 2,646 questions per model, 76 minutes in total, no cost |
 | Fitting | Done; permutation control explained before test labels were opened |
 | Evaluation, figures | Done once; all 71 checks in `scripts/verify_artifacts.py` pass |
-| Error audit, written report | Not started |
+| Error audit | Done: `report/error_audit.md` (post hoc, descriptive) |
+| Written report | Not started |
 
 ## Smoke findings (Apple M4 Max, MPS, float32)
 
@@ -25,4 +26,4 @@
 
 ## Next
 
-Error audit (high-confidence errors and correct answers the probe flagged), then the written report.
+The written report.

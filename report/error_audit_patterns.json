@@ -1,0 +1,644 @@
+{
+ "qwen": {
+  "numeric": {
+   "n": 169,
+   "error_rate": 0.627,
+   "error_rate_rest": 0.405,
+   "pooled_auroc_in_group": {
+    "probe": 0.575,
+    "max_prob": 0.645
+   },
+   "within_subject_effect": {
+    "probe_pct": [
+     0.407,
+     0.373,
+     0.44
+    ],
+    "max_prob_pct": [
+     0.14,
+     0.093,
+     0.188
+    ],
+    "gap": [
+     0.267,
+     0.227,
+     0.305
+    ],
+    "y": [
+     0.126,
+     0.033,
+     0.214
+    ]
+   }
+  },
+  "composite": {
+   "n": 14,
+   "error_rate": 0.786,
+   "error_rate_rest": 0.427,
+   "pooled_auroc_in_group": {
+    "probe": 0.636,
+    "max_prob": 0.636
+   },
+   "within_subject_effect": {
+    "probe_pct": [
+     0.28,
+     0.139,
+     0.41
+    ],
+    "max_prob_pct": [
+     0.294,
+     0.154,
+     0.426
+    ],
+    "gap": [
+     -0.014,
+     -0.096,
+     0.053
+    ],
+    "y": [
+     0.395,
+     0.142,
+     0.612
+    ]
+   }
+  },
+  "chose_A": {
+   "n": 281,
+   "error_rate": 0.391,
+   "error_rate_rest": 0.44,
+   "pooled_auroc_in_group": {
+    "probe": 0.742,
+    "max_prob": 0.782
+   },
+   "within_subject_effect": {
+    "probe_pct": [
+     0.034,
+     -0.008,
+     0.075
+    ],
+    "max_prob_pct": [
+     0.01,
+     -0.03,
+     0.051
+    ],
+    "gap": [
+     0.024,
+     -0.002,
+     0.049
+    ],
+    "y": [
+     -0.007,
+     -0.071,
+     0.055
+    ]
+   }
+  },
+  "chose_B": {
+   "n": 374,
+   "error_rate": 0.444,
+   "error_rate_rest": 0.426,
+   "pooled_auroc_in_group": {
+    "probe": 0.711,
+    "max_prob": 0.711
+   },
+   "within_subject_effect": {
+    "probe_pct": [
+     0.031,
+     -0.003,
+     0.066
+    ],
+    "max_prob_pct": [
+     -0.003,
+     -0.04,
+     0.032
+    ],
+    "gap": [
+     0.035,
+     0.01,
+     0.059
+    ],
+    "y": [
+     0.007,
+     -0.051,
+     0.067
+    ]
+   }
+  },
+  "chose_C": {
+   "n": 464,
+   "error_rate": 0.478,
+   "error_rate_rest": 0.408,
+   "pooled_auroc_in_group": {
+    "probe": 0.739,
+    "max_prob": 0.76
+   },
+   "within_subject_effect": {
+    "probe_pct": [
+     0.103,
+     0.074,
+     0.136
+    ],
+    "max_prob_pct": [
+     0.011,
+     -0.021,
+     0.044
+    ],
+    "gap": [
+     0.092,
+     0.067,
+     0.118
+    ],
+    "y": [
+     0.044,
+     -0.009,
+     0.099
+    ]
+   }
+  },
+  "chose_D": {
+   "n": 327,
+   "error_rate": 0.382,
+   "error_rate_rest": 0.445,
+   "pooled_auroc_in_group": {
+    "probe": 0.707,
+    "max_prob": 0.658
+   },
+   "within_subject_effect": {
+    "probe_pct": [
+     -0.189,
+     -0.222,
+     -0.155
+    ],
+    "max_prob_pct": [
+     -0.026,
+     -0.062,
+     0.009
+    ],
+    "gap": [
+     -0.162,
+     -0.183,
+     -0.141
+    ],
+    "y": [
+     -0.057,
+     -0.123,
+     0.007
+    ]
+   }
+  },
+  "rescored": {
+   "all": {
+    "n": 1446,
+    "macro_auroc": {
+     "weighted": 0.528,
+     "max_prob": 0.698,
+     "probe": 0.687
+    },
+    "probe_minus_weighted": {
+     "delta": 0.15944117816795061,
+     "lower": 0.12426080055389042,
+     "upper": 0.1961997658668293,
+     "draws": 2000,
+     "subjects": [
+      "computer_security",
+      "high_school_chemistry",
+      "high_school_physics",
+      "logical_fallacies",
+      "nutrition",
+      "philosophy",
+      "professional_accounting",
+      "professional_law",
+      "professional_medicine",
+      "world_religions"
+     ]
+    },
+    "probe_minus_max_prob": {
+     "delta": -0.010294976569908427,
+     "lower": -0.032888576911419276,
+     "upper": 0.012055586725230076,
+     "draws": 2000,
+     "subjects": [
+      "computer_security",
+      "high_school_chemistry",
+      "high_school_physics",
+      "logical_fallacies",
+      "nutrition",
+      "philosophy",
+      "professional_accounting",
+      "professional_law",
+      "professional_medicine",
+      "world_religions"
+     ]
+    }
+   },
+   "without_numeric": {
+    "n": 1277,
+    "macro_auroc": {
+     "weighted": 0.522,
+     "max_prob": 0.695,
+     "probe": 0.695
+    },
+    "probe_minus_weighted": {
+     "delta": 0.1733647072303171,
+     "lower": 0.1308429816481217,
+     "upper": 0.21465464758388797,
+     "draws": 2000,
+     "subjects": [
+      "computer_security",
+      "high_school_chemistry",
+      "high_school_physics",
+      "logical_fallacies",
+      "nutrition",
+      "philosophy",
+      "professional_accounting",
+      "professional_law",
+      "professional_medicine",
+      "world_religions"
+     ]
+    },
+    "probe_minus_max_prob": {
+     "delta": 0.00014343420814120488,
+     "lower": -0.02217109409994577,
+     "upper": 0.02207674503340972,
+     "draws": 2000,
+     "subjects": [
+      "computer_security",
+      "high_school_chemistry",
+      "high_school_physics",
+      "logical_fallacies",
+      "nutrition",
+      "philosophy",
+      "professional_accounting",
+      "professional_law",
+      "professional_medicine",
+      "world_religions"
+     ]
+    }
+   },
+   "numeric_in_chem_physics_accounting": {
+    "n": 141,
+    "macro_auroc": {
+     "weighted": 0.419,
+     "max_prob": 0.642,
+     "probe": 0.589
+    },
+    "probe_minus_weighted": {
+     "delta": 0.1704439351498175,
+     "lower": 0.039442039442039424,
+     "upper": 0.2974405822935235,
+     "draws": 2000,
+     "subjects": [
+      "high_school_chemistry",
+      "high_school_physics",
+      "professional_accounting"
+     ]
+    },
+    "probe_minus_max_prob": {
+     "delta": -0.052372464137170026,
+     "lower": -0.1679980830716125,
+     "upper": 0.05886335342217692,
+     "draws": 2000,
+     "subjects": [
+      "high_school_chemistry",
+      "high_school_physics",
+      "professional_accounting"
+     ]
+    }
+   }
+  }
+ },
+ "smol": {
+  "numeric": {
+   "n": 169,
+   "error_rate": 0.645,
+   "error_rate_rest": 0.557,
+   "pooled_auroc_in_group": {
+    "probe": 0.526,
+    "max_prob": 0.567
+   },
+   "within_subject_effect": {
+    "probe_pct": [
+     0.053,
+     0.005,
+     0.103
+    ],
+    "max_prob_pct": [
+     -0.003,
+     -0.053,
+     0.049
+    ],
+    "gap": [
+     0.055,
+     -0.004,
+     0.117
+    ],
+    "y": [
+     -0.013,
+     -0.094,
+     0.066
+    ]
+   }
+  },
+  "composite": {
+   "n": 14,
+   "error_rate": 0.714,
+   "error_rate_rest": 0.566,
+   "pooled_auroc_in_group": {
+    "probe": 0.6,
+    "max_prob": 0.525
+   },
+   "within_subject_effect": {
+    "probe_pct": [
+     0.484,
+     0.44,
+     0.531
+    ],
+    "max_prob_pct": [
+     0.077,
+     -0.064,
+     0.214
+    ],
+    "gap": [
+     0.407,
+     0.27,
+     0.553
+    ],
+    "y": [
+     0.136,
+     -0.122,
+     0.379
+    ]
+   }
+  },
+  "chose_A": {
+   "n": 101,
+   "error_rate": 0.317,
+   "error_rate_rest": 0.586,
+   "pooled_auroc_in_group": {
+    "probe": 0.598,
+    "max_prob": 0.619
+   },
+   "within_subject_effect": {
+    "probe_pct": [
+     -0.048,
+     -0.111,
+     0.013
+    ],
+    "max_prob_pct": [
+     0.01,
+     -0.046,
+     0.074
+    ],
+    "gap": [
+     -0.058,
+     -0.111,
+     -0.008
+    ],
+    "y": [
+     -0.206,
+     -0.31,
+     -0.1
+    ]
+   }
+  },
+  "chose_B": {
+   "n": 299,
+   "error_rate": 0.515,
+   "error_rate_rest": 0.581,
+   "pooled_auroc_in_group": {
+    "probe": 0.68,
+    "max_prob": 0.717
+   },
+   "within_subject_effect": {
+    "probe_pct": [
+     -0.07,
+     -0.109,
+     -0.031
+    ],
+    "max_prob_pct": [
+     -0.046,
+     -0.085,
+     -0.008
+    ],
+    "gap": [
+     -0.024,
+     -0.058,
+     0.012
+    ],
+    "y": [
+     -0.048,
+     -0.111,
+     0.014
+    ]
+   }
+  },
+  "chose_C": {
+   "n": 602,
+   "error_rate": 0.605,
+   "error_rate_rest": 0.54,
+   "pooled_auroc_in_group": {
+    "probe": 0.669,
+    "max_prob": 0.682
+   },
+   "within_subject_effect": {
+    "probe_pct": [
+     0.049,
+     0.018,
+     0.084
+    ],
+    "max_prob_pct": [
+     -0.06,
+     -0.09,
+     -0.028
+    ],
+    "gap": [
+     0.109,
+     0.075,
+     0.144
+    ],
+    "y": [
+     0.042,
+     -0.013,
+     0.096
+    ]
+   }
+  },
+  "chose_D": {
+   "n": 444,
+   "error_rate": 0.608,
+   "error_rate_rest": 0.549,
+   "pooled_auroc_in_group": {
+    "probe": 0.627,
+    "max_prob": 0.597
+   },
+   "within_subject_effect": {
+    "probe_pct": [
+     0.069,
+     0.032,
+     0.111
+    ],
+    "max_prob_pct": [
+     0.069,
+     0.034,
+     0.107
+    ],
+    "gap": [
+     0.0,
+     -0.04,
+     0.04
+    ],
+    "y": [
+     0.053,
+     -0.011,
+     0.119
+    ]
+   }
+  },
+  "rescored": {
+   "all": {
+    "n": 1446,
+    "macro_auroc": {
+     "weighted": 0.499,
+     "max_prob": 0.643,
+     "probe": 0.625
+    },
+    "probe_minus_weighted": {
+     "delta": 0.1258376659211774,
+     "lower": 0.08372148406372379,
+     "upper": 0.16762189888942552,
+     "draws": 2000,
+     "subjects": [
+      "computer_security",
+      "high_school_chemistry",
+      "high_school_physics",
+      "logical_fallacies",
+      "nutrition",
+      "philosophy",
+      "professional_accounting",
+      "professional_law",
+      "professional_medicine",
+      "world_religions"
+     ]
+    },
+    "probe_minus_max_prob": {
+     "delta": -0.017736175683478968,
+     "lower": -0.04672564251551013,
+     "upper": 0.010891601003498447,
+     "draws": 2000,
+     "subjects": [
+      "computer_security",
+      "high_school_chemistry",
+      "high_school_physics",
+      "logical_fallacies",
+      "nutrition",
+      "philosophy",
+      "professional_accounting",
+      "professional_law",
+      "professional_medicine",
+      "world_religions"
+     ]
+    }
+   },
+   "without_numeric": {
+    "n": 1277,
+    "macro_auroc": {
+     "weighted": 0.493,
+     "max_prob": 0.646,
+     "probe": 0.638
+    },
+    "probe_minus_weighted": {
+     "delta": 0.1453664506876632,
+     "lower": 0.10250773875962481,
+     "upper": 0.1922189985490358,
+     "draws": 2000,
+     "subjects": [
+      "computer_security",
+      "high_school_chemistry",
+      "high_school_physics",
+      "logical_fallacies",
+      "nutrition",
+      "philosophy",
+      "professional_accounting",
+      "professional_law",
+      "professional_medicine",
+      "world_religions"
+     ]
+    },
+    "probe_minus_max_prob": {
+     "delta": -0.007953762625371244,
+     "lower": -0.03868798508352828,
+     "upper": 0.023524707112375514,
+     "draws": 2000,
+     "subjects": [
+      "computer_security",
+      "high_school_chemistry",
+      "high_school_physics",
+      "logical_fallacies",
+      "nutrition",
+      "philosophy",
+      "professional_accounting",
+      "professional_law",
+      "professional_medicine",
+      "world_religions"
+     ]
+    }
+   },
+   "numeric_in_chem_physics_accounting": {
+    "n": 141,
+    "macro_auroc": {
+     "weighted": 0.526,
+     "max_prob": 0.586,
+     "probe": 0.496
+    },
+    "probe_minus_weighted": {
+     "delta": -0.029382146569646567,
+     "lower": -0.20724126169438672,
+     "upper": 0.1588569007709632,
+     "draws": 2000,
+     "subjects": [
+      "high_school_chemistry",
+      "high_school_physics",
+      "professional_accounting"
+     ]
+    },
+    "probe_minus_max_prob": {
+     "delta": -0.08995906964656965,
+     "lower": -0.22431011239604995,
+     "upper": 0.049950542489604975,
+     "draws": 2000,
+     "subjects": [
+      "high_school_chemistry",
+      "high_school_physics",
+      "professional_accounting"
+     ]
+    }
+   }
+  }
+ },
+ "counts_by_subject": {
+  "numeric": {
+   "computer_security": 2,
+   "high_school_chemistry": 36,
+   "high_school_physics": 52,
+   "logical_fallacies": 0,
+   "nutrition": 11,
+   "philosophy": 0,
+   "professional_accounting": 53,
+   "professional_law": 2,
+   "professional_medicine": 2,
+   "world_religions": 11
+  },
+  "composite": {
+   "computer_security": 7,
+   "high_school_chemistry": 0,
+   "high_school_physics": 2,
+   "logical_fallacies": 0,
+   "nutrition": 0,
+   "philosophy": 0,
+   "professional_accounting": 5,
+   "professional_law": 0,
+   "professional_medicine": 0,
+   "world_religions": 0
+  }
+ }
+}

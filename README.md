@@ -28,6 +28,8 @@ already reveal. Intervals are 95% paired bootstrap intervals, conditional on the
 
 ![Paired differences on held-out subjects](report/figures/fig2_differences.png)
 
+What the methods get wrong, case by case: [error audit](report/error_audit.md).
+
 Progress and next steps: [STATUS.md](STATUS.md).
 
 ## Design in brief

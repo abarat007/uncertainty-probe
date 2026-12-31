@@ -1,27 +1,27 @@
 @font-face { font-family: Montserrat; src: url(fonts/montserrat.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
-/* One colour per method, everywhere: probe blue, answer probability rose, stated/weighted confidence gold. Violet is for controls. */
+/* Marina: #fff1e7, #b5d2e6, #326080 and #805232. One colour per method, everywhere. Tints, the sand and the sage are derived. */
 :root {
   color-scheme: light;
-  --card-1: #ffffff; --card-2: #faf7ff;
-  --ink: #2a1f54; --soft: #5f5585;
-  --line: #e2daf4; --well: #e9e3f8;
-  --probe: #2f6bff; --probe-2: #6fb1ff;
-  --max_prob: #f2557a; --max_prob-2: #ff9a9e;
-  --weighted: #a86a00; --weighted-2: #f6b73c;
-  --output_only: #0b8a5f; --output_only-2: #4fc79b;
-  --combined: #6b2fa0; --combined-2: #a874d6;
-  --accent: #6a3df0; --accent-2: #b037c9;
+  --card-1: #ffffff; --card-2: #fffaf6;
+  --ink: #1f3547; --soft: #5c4a3d;
+  --line: #eadfd5; --well: #efe3d9;
+  --probe: #326080; --probe-2: #7fa9c6;
+  --max_prob: #805232; --max_prob-2: #b98a68;
+  --weighted: #cfa987; --weighted-2: #e6cdb6;
+  --output_only: #6fa8cc; --output_only-2: #b5d2e6;
+  --combined: #6b8e4e; --combined-2: #a9c191;
+  --accent: #326080; --accent-2: #264b66;
   --go: linear-gradient(100deg, var(--accent), var(--accent-2));
-  --lo: rgb(98 66 180 / .17); --hi: rgb(255 255 255 / .8);
+  --lo: rgb(50 96 128 / .18); --hi: rgb(255 255 255 / .8);
   --up: 0 16px 36px var(--lo), 0 -4px 18px var(--hi);
   --up-s: 0 5px 14px var(--lo), 0 -2px 8px var(--hi);
   --in: inset 0 2px 6px var(--lo);
   --card: linear-gradient(160deg, var(--card-1), var(--card-2));
 }
 * { box-sizing: border-box; }
-html { min-height: 100%; background: #f3eeff; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: 100lvh; z-index: -1; background: radial-gradient(60rem 42rem at 0% 0%, #d9d2ff, transparent), radial-gradient(56rem 44rem at 100% 8%, #ffd9d0, transparent), radial-gradient(60rem 46rem at 60% 110%, #d3e6ff, transparent); }
+html { min-height: 100%; background: #fff1e7; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: 100lvh; z-index: -1; background: radial-gradient(60rem 42rem at 0% 0%, rgb(181 210 230 / .75), transparent), radial-gradient(56rem 44rem at 100% 8%, rgb(255 255 255 / .75), transparent), radial-gradient(60rem 46rem at 60% 110%, rgb(181 210 230 / .55), transparent); }
 body { margin: 0 auto; max-width: 1080px; padding: 40px 24px; color: var(--ink); font: 500 15px/1.55 Montserrat, system-ui, sans-serif; }
 h1 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 500; line-height: 1.25; margin: 0; max-width: 18em; text-wrap: balance; }
 h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 16px; }
@@ -75,7 +75,7 @@ button, select, input[type=search] { font: inherit; color: inherit; max-width: 1
 .q { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.0625rem; margin: 0; }
 .choices { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 10px; }
 .choices li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 8px 16px 8px 8px; border-radius: 22px; border: 1px solid var(--line); overflow-wrap: anywhere; }
-.choices .chosen { background: #f3edff; border-color: var(--accent); }
+.choices .chosen { background: #eaf3f9; border-color: var(--accent); }
 .choices .chip { box-shadow: none; } .tags { font-size: .75rem; font-weight: 600; text-align: right; display: grid; }
 .prob { grid-column: 2 / -1; display: flex; align-items: center; gap: 14px; } .prob .track { flex: 1; } .prob .value { width: 48px; text-align: right; } /* equal tracks, so bars compare */
 .value { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -138,12 +138,12 @@ h3 { font-size: 1rem; font-weight: 600; margin: 0 0 10px; } h4 { font-size: .937
 
 /* Research page */
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 20px 0 0; } .facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-top: 2px solid var(--line); padding-top: 10px; } .facts dt { color: var(--soft); font-size: .8125rem; } .facts dd { margin: 0; font-size: 1.35rem; font-weight: 600; }
-.findings { margin: 0; padding: 0; list-style: none; counter-reset: f; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; } .findings li { counter-increment: f; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; } .findings li::before { content: counter(f); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 12px; background: #f3edff; color: var(--accent); font-weight: 700; } .findings strong { font-weight: 600; }
-.tag { display: inline-block; vertical-align: 2px; margin-left: 10px; padding: 2px 10px; border-radius: 10px; background: #f3edff; color: #5227c9; font-size: .75rem; font-weight: 600; white-space: nowrap; }
+.findings { margin: 0; padding: 0; list-style: none; counter-reset: f; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; } .findings li { counter-increment: f; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; } .findings li::before { content: counter(f); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 12px; background: #eaf3f9; color: var(--accent); font-weight: 700; } .findings strong { font-weight: 600; }
+.tag { display: inline-block; vertical-align: 2px; margin-left: 10px; padding: 2px 10px; border-radius: 10px; background: #eaf3f9; color: #27506d; font-size: .75rem; font-weight: 600; white-space: nowrap; }
 .anchor { scroll-margin-top: 24px; outline: 0; }
-.plotrow { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr) 10.5rem; gap: 2px 14px; align-items: center; min-height: 34px; padding: 0 8px; border-radius: 12px; } .narrowplot .plotrow { grid-template-columns: 11.5rem minmax(0, 1fr) 3rem; } .panel + .panel { margin-top: 24px; } .plotrow .value { text-align: right; } .plotrow.on { background: #fdeaf0; font-weight: 600; }
+.plotrow { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr) 10.5rem; gap: 2px 14px; align-items: center; min-height: 34px; padding: 0 8px; border-radius: 12px; } .narrowplot .plotrow { grid-template-columns: 11.5rem minmax(0, 1fr) 3rem; } .panel + .panel { margin-top: 24px; } .plotrow .value { text-align: right; } .plotrow.on { background: #eaf3f9; font-weight: 600; }
 .plotrow .value small { font-weight: 500; font-size: .75rem; color: var(--soft); }
-.mark { position: relative; display: block; height: 28px; background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat; } .mark i { position: absolute; top: 12.5px; height: 3px; border-radius: 2px; background: var(--c); } .mark b { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--c); } .mark u { position: absolute; inset-block: 0; border-left: 2px dashed #a79dc6; margin-left: -1px; }
+.mark { position: relative; display: block; height: 28px; background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat; } .mark i { position: absolute; top: 12.5px; height: 3px; border-radius: 2px; background: var(--c); } .mark b { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--c); } .mark u { position: absolute; inset-block: 0; border-left: 2px dashed #a8937f; margin-left: -1px; }
 .axis { font-size: .75rem; color: var(--soft); min-height: 0; } .axis div { position: relative; height: 18px; } .axis div span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .big { font-size: 1.5rem; font-weight: 600; margin: 0; white-space: nowrap; } .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; margin-bottom: 20px; } .pair p:last-child { margin: 0; }
 .matrix td, .matrix thead th { text-align: center; } .matrix td { font-size: 1.35rem; font-weight: 600; border: 4px solid var(--card-1); border-radius: 18px; background: var(--well); padding: 14px 8px; } .matrix table { border-collapse: separate; border-spacing: 0; } .matrix th { border: 0; } .matrix small { display: block; font-size: .75rem; font-weight: 500; color: var(--ink); } .matrix td.differ { background: #fff; box-shadow: inset 0 0 0 3px var(--accent); }

@@ -1,4 +1,4 @@
-"""Five figures for the README and report, drawn only from the tables in results/.
+"""Six figures for the README and report, drawn only from the tables in results/.
 
 python -m extension.figures
 """
@@ -16,11 +16,11 @@ from .common import MODELS, RESULTS, ROOT  # noqa: E402
 
 # One colour and marker per method in every figure, matching the demo site.
 STYLE = {
-    "probe": ("#0a9384", "o", "Activation probe"),
-    "max_prob": ("#ef6a3a", "^", "Max answer probability"),
-    "weighted": ("#6a55dd", "v", "Weighted confidence"),
-    "output_only": ("#b8860b", "s", "Output-only classifier"),
-    "combined": ("#1f4e79", "D", "Combined classifier"),
+    "probe": ("#2f6bff", "o", "Activation probe"),
+    "max_prob": ("#f2557a", "^", "Max answer probability"),
+    "weighted": ("#a86a00", "v", "Weighted confidence"),
+    "output_only": ("#0e9f6e", "s", "Output-only classifier"),
+    "combined": ("#6b2fa0", "D", "Combined classifier"),
     "random": ("#8a8a8a", None, "Random review"),
     "verbal": ("#8a8a8a", "x", "Literal confidence"),
     "p_false": ("#8a8a8a", "P", "P(False) self-check"),
@@ -190,8 +190,63 @@ def by_subject() -> None:
     save(fig, "fig5_by_subject")
 
 
+def training_ablation() -> None:
+    """Left: how much riskier numeric questions look to Qwen's probe. Right: overall performance of the same probes."""
+    t = read("exp4_leave_subject_out").set_index("left_out")
+    names = {"none": "All six subjects (original)", "high_school_mathematics": "Without mathematics", "high_school_biology": "Without biology",
+             "high_school_macroeconomics": "Without macroeconomics", "high_school_psychology": "Without psychology",
+             "high_school_us_history": "Without US history", "high_school_world_history": "Without world history"}  # fmt: skip
+    assert set(names) == set(t.index)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(8.6, 3.7), sharey=True, layout="constrained")
+    for y, key in zip(range(len(names))[::-1], names, strict=True):
+        r, main = t.loc[key], key == "high_school_mathematics"
+        colour, ink = ("#d6336c", INK) if main else ("#2f6bff" if key == "none" else "#7d86a0", MUTED)
+        weight, marker = ("bold", "D") if main else ("normal", "o")
+        for ax in (a, b):
+            if main:
+                ax.axhspan(y - 0.46, y + 0.46, color="#fdeef3", zorder=0)
+        a.plot(
+            [100 * r.percentile_gap_lower, 100 * r.percentile_gap_upper],
+            [y, y],
+            color=colour,
+            lw=2.2,
+            solid_capstyle="round",
+        )
+        a.plot(100 * r.percentile_gap, y, marker, color=colour, ms=7)
+        b.plot(r.macro_auroc, y, marker, color=colour, ms=7)
+        for ax, _, end, text in (
+            (a, 100 * r.percentile_gap, 100 * r.percentile_gap_upper, f"+{100 * r.percentile_gap:.1f}"),
+            (b, r.macro_auroc, r.macro_auroc, f"{r.macro_auroc:.3f}"),
+        ):
+            offset = 6 if ax is a else 11  # beside the interval, clear of the reference line
+            ax.annotate(
+                text,
+                (end, y),
+                xytext=(offset, 0),
+                textcoords="offset points",
+                va="center",
+                fontsize=8.5,
+                fontweight=weight,
+                color=ink,
+            )
+    a.axvline(100 * t.percentile_gap["none"], color="#2f6bff", lw=1, ls=(0, (3, 3)), zorder=1)
+    b.axvline(t.macro_auroc["none"], color="#2f6bff", lw=1, ls=(0, (3, 3)), zorder=1)
+    b.axvline(0.5, color=MUTED, lw=1, ls=(0, (1, 2)))
+    b.annotate("chance", (0.5, -0.45), xytext=(4, 0), textcoords="offset points", fontsize=8, color=MUTED)
+    a.set_yticks(range(len(names))[::-1], names.values())
+    a.get_yticklabels()[1].set_fontweight("bold")
+    a.set(title="A. Extra risk given to numeric questions", xlabel="Numeric minus other questions,\nrisk percentile points (95% interval)",
+          xlim=(0, 56), ylim=(-0.6, 6.75))  # fmt: skip
+    b.set(
+        title="B. Overall error ranking, same probes",
+        xlabel="Macro AUROC, all 1,446 questions\n(point estimates, no interval)",
+        xlim=(0.48, 0.78),
+    )
+    save(fig, "fig6_training_ablation")
+
+
 def main() -> None:
-    for draw in (performance, cross_model, numeric_formatting, review_budget, by_subject):
+    for draw in (performance, cross_model, numeric_formatting, review_budget, by_subject, training_ablation):
         draw()
 
 

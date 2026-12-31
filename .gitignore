@@ -10,3 +10,8 @@ artifacts/
 data/
 report/
 site/data.json
+# Personal write-ups and planning notes, kept on this machine only
+/RESEARCH_GUIDE.md
+/RESEARCH_REPORT.md
+/RESEARCH_REPORT.pdf
+/Uncertainty_Probe_Spec.md

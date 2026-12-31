@@ -16,7 +16,8 @@ import pandas as pd
 
 from .common import CFG, RESULTS, ROOT
 
-DOCS = ("README.md", "RESULTS.md", "RESEARCH_REPORT.md", "RESEARCH_GUIDE.md")
+LOCAL_DOCS = ("RESEARCH_REPORT.md", "RESEARCH_GUIDE.md")  # ignored by Git, so absent from a fresh checkout
+DOCS = ("README.md", "RESULTS.md", *(d for d in LOCAL_DOCS if (ROOT / d).exists()))
 NUMBER = re.compile(r"(?<![\w.:/])(\d+(?:,\d{3})*(?:\.\d+)?)(%?)(?![\w/]|\.\d)")
 IGNORE = re.compile(
     r"```.*?```|\]\([^)]*\)|https?://\S+|arXiv:\S+|Qwen2\.5\S*|SmolLM2\S*|<!-- example -->.*?<!-- /example -->",

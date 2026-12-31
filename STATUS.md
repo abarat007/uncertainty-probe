@@ -16,7 +16,8 @@
 | Experiment 1, cross-model errors | Done (post hoc) |
 | Experiment 2, numeric formatting | Done: subgroup analysis (exploratory) and 100 fresh questions (new experiment) |
 | Experiment 3, review budgets | Done (post hoc) |
-| Follow-up, Qwen's probe without mathematics | Done (post hoc): mathematics explains part of the numeric gap. In `RESULTS.md` and the guide; not yet in the report or README |
+| Follow-up, Qwen's probe without mathematics | Done (post hoc): mathematics explains part of the numeric gap. See `RESULTS.md` |
+| Written report and guide | Done; kept locally, not in Git |
 
 ## Smoke findings (Apple M4 Max, MPS, float32)
 

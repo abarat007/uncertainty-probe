@@ -32,7 +32,7 @@ ORDER = ["verbal", "weighted", "p_false", "surface", "max_prob", "output_only", 
 
 
 def walkthrough(model: str, item: str = "high_school_chemistry/test/37") -> dict:
-    """Every saved number for one question, for the worked example in RESEARCH_GUIDE.md. No question text."""
+    """Every saved number for one question, as a worked example. No question text."""
     ids = pd.read_parquet(ROOT / "data" / "split_manifest.parquet").item_id.tolist()
     obs, features = load_cache(PILOT / "cache" / model, ids)
     i, probe = ids.index(item), load_models(PILOT / "fits" / f"{model}.npz")["probe"]

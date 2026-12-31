@@ -126,8 +126,6 @@ uv run python -m extension.exp5_supplementary
 uv run python -m extension.exp6_matched_error_rate
 ```
 
-`extension.figures` and `extension.check_numbers` then redraw the figures and check the documents' numbers.
-
 ## Repository structure
 
 | Path | Contents |

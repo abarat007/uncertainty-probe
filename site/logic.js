@@ -1,13 +1,14 @@
 // Pure calculations, kept apart from the page so they can be tested against the Python results.
 // A row is one held-out question for one model: {i, id, subject, wrong, chosen, numeric, risk: {method: number}, pct: {...}}
 export const METHODS = ["probe", "max_prob", "weighted"];
+export const TRAINED = ["output_only", "combined"]; // extra baselines, shown only when flagging answers
 
 export function makeRows(data, model) {
   const m = data.models[model];
   const rows = data.items.map((q, i) => ({
     i, id: q.id, subject: q.subject, numeric: q.numeric, chosen: m.chosen[i],
     wrong: m.chosen[i] !== q.gold,
-    risk: Object.fromEntries(METHODS.map((s) => [s, m.risk[s][i]])),
+    risk: Object.fromEntries([...METHODS, ...TRAINED].map((s) => [s, m.risk[s][i]])),
     pct: {},
   }));
   for (const group of bySubject(rows).values()) for (const s of METHODS) addPercentiles(group, s);
@@ -33,16 +34,32 @@ function addPercentiles(group, method) {
 
 export const riskiestFirst = (method) => (a, b) => b.risk[method] - a.risk[method] || (a.id < b.id ? -1 : 1);
 
+// Python's rule: a tie goes to the even number, so 2.5 gives 2 where Math.round gives 3.
+export function roundHalfEven(x) {
+  const low = Math.floor(x), rest = x - low;
+  return rest > 0.5 || (rest === 0.5 && low % 2 === 1) ? low + 1 : low;
+}
+export const quota = (n, share) => roundHalfEven(share * n);
+
+export const flaggedRows = (rows, method, share) => [...bySubject(rows).values()]
+  .flatMap((g) => [...g].sort(riskiestFirst(method)).slice(0, quota(g.length, share)));
+
 // Flag the riskiest share of each subject. Returns how many were flagged and how many of those were wrong.
 export function flag(rows, method, share) {
-  let flagged = 0, caught = 0;
-  for (const group of bySubject(rows).values()) {
-    const n = Math.round(share * group.length);
-    flagged += n;
-    caught += [...group].sort(riskiestFirst(method)).slice(0, n).filter((r) => r.wrong).length;
-  }
-  return { flagged, caught };
+  const picked = flaggedRows(rows, method, share);
+  return { flagged: picked.length, caught: picked.filter((r) => r.wrong).length };
 }
+
+// Average number of errors found by flagging the same number of answers at random.
+export function expectedRandom(rows, share) {
+  let total = 0;
+  for (const g of bySubject(rows).values()) total += quota(g.length, share) * mean(g.map((r) => +r.wrong));
+  return total;
+}
+
+// Which of the two models was wrong on question i. `rows` holds both models' rows in the same question order.
+export const GROUPS = { both_correct: [false, false], only_qwen_wrong: [true, false], only_smol_wrong: [false, true], both_wrong: [true, true] };
+export const inGroup = (rows, i, group) => rows.qwen[i].wrong === GROUPS[group][0] && rows.smol[i].wrong === GROUPS[group][1];
 
 export function auroc(rows, method) {
   const bad = rows.filter((r) => r.wrong), good = rows.filter((r) => !r.wrong);

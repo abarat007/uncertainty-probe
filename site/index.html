@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Do language models know when they are wrong?</title>
-<meta name="description" content="Explore how well a probe, answer probabilities and stated confidence spot a language model's mistakes.">
+<title>What do uncertainty probes actually learn?</title>
+<meta name="description" content="Do language model activations reveal model-specific error information or general question difficulty? Findings and an interactive demo.">
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -19,21 +19,32 @@
   </defs>
 </svg>
 <header>
-  <h1>Do language models know when they are wrong?</h1>
-  <div class="switch" role="group" aria-label="Model">
+  <h1>What do uncertainty probes actually learn?</h1>
+  <div id="models" class="switch" role="group" aria-label="Model" hidden>
     <button data-model="qwen">Qwen2.5-1.5B</button>
     <button data-model="smol">SmolLM2-1.7B</button>
   </div>
 </header>
+<div id="intro">
+  <p class="lead">Investigating whether language model activations reveal model-specific error information or general question difficulty.</p>
+  <p class="by"><strong>Abhinav Barat</strong><br>Cornell University<br>Independent AI Safety Research</p>
+  <p class="row">
+    <a class="pill" href="https://github.com/abarat007/uncertainty-probe">View GitHub</a>
+    <a class="pill" href="https://github.com/abarat007/uncertainty-probe/blob/main/RESULTS.md">Full results</a>
+    <a class="pill" href="#play">Try the interactive demo</a>
+  </p>
+</div>
 <nav aria-label="Sections">
+  <a href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M9.5 12h5M9.5 16h5"/></svg>Research</a>
   <a href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle class="solid" cx="12" cy="12" r="1.2"/></svg>Beat the probe</a>
   <a href="#explore"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Explore</a>
   <a href="#flag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path class="solid" d="M5 4.5c5-3 8 3 14 0v9c-6 3-9-3-14 0z"/></svg>Flag answers</a>
   <a href="#types"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7.5h8M8 12.5h.01M12 12.5h.01M16 12.5h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01"/></svg>Question types</a>
 </nav>
 <main id="main"><p>Loading…</p></main>
+<noscript><p>This page needs JavaScript. The results are also on <a href="https://github.com/abarat007/uncertainty-probe">GitHub</a>.</p></noscript>
 <footer>
-  <p>Saved results from one completed run on 1,446 test questions. No model runs on this page.</p>
+  <p>Saved results from completed experiments. No model runs on this page. An independent project, not an official Cornell University project.</p>
   <p><a href="https://github.com/abarat007/uncertainty-probe">Code</a> · Questions from
     <a href="https://huggingface.co/datasets/cais/mmlu">MMLU</a> (Hendrycks et al.), MIT licence:
     <a href="mmlu-license.txt">notice</a></p>

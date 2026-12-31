@@ -4,6 +4,9 @@
 !style.css
 !app.js
 !logic.js
+!ui.js
+!research.js
+!research_summary.json
 !data.json
 !mmlu-license.txt
 !fonts

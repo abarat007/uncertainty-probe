@@ -1,0 +1,302 @@
+{
+ "models": {
+  "qwen": "Qwen2.5-1.5B",
+  "smol": "SmolLM2-1.7B"
+ },
+ "sizes": {
+  "heldout_questions": 1446,
+  "heldout_subjects": 10,
+  "fresh_questions": 100,
+  "numeric_questions": 169,
+  "numeric_questions_in_macro_auroc": 141
+ },
+ "auroc": {
+  "qwen": {
+   "weighted": {
+    "value": 0.527969,
+    "lower": 0.495395,
+    "upper": 0.559824
+   },
+   "max_prob": {
+    "value": 0.697705,
+    "lower": 0.670759,
+    "upper": 0.726069
+   },
+   "output_only": {
+    "value": 0.697467,
+    "lower": 0.66913,
+    "upper": 0.724701
+   },
+   "probe": {
+    "value": 0.68741,
+    "lower": 0.658996,
+    "upper": 0.714305
+   },
+   "combined": {
+    "value": 0.700571,
+    "lower": 0.672557,
+    "upper": 0.727564
+   }
+  },
+  "smol": {
+   "weighted": {
+    "value": 0.499064,
+    "lower": 0.467215,
+    "upper": 0.5295
+   },
+   "max_prob": {
+    "value": 0.642638,
+    "lower": 0.614142,
+    "upper": 0.671468
+   },
+   "output_only": {
+    "value": 0.650293,
+    "lower": 0.619927,
+    "upper": 0.678631
+   },
+   "probe": {
+    "value": 0.624902,
+    "lower": 0.594146,
+    "upper": 0.653282
+   },
+   "combined": {
+    "value": 0.651798,
+    "lower": 0.621678,
+    "upper": 0.679751
+   }
+  }
+ },
+ "cross_model": {
+  "groups": {
+   "both_correct": 458,
+   "only_smol_wrong": 365,
+   "only_qwen_wrong": 168,
+   "both_wrong": 455
+  },
+  "disagreement_auroc": {
+   "qwen": {
+    "probe": {
+     "value": 0.641994,
+     "lower": 0.591217,
+     "upper": 0.692838
+    },
+    "max_prob": {
+     "value": 0.685154,
+     "lower": 0.635296,
+     "upper": 0.73255
+    }
+   },
+   "smol": {
+    "probe": {
+     "value": 0.511895,
+     "lower": 0.457552,
+     "upper": 0.564232
+    },
+    "max_prob": {
+     "value": 0.569726,
+     "lower": 0.510628,
+     "upper": 0.628802
+    }
+   }
+  },
+  "probe_difference": {
+   "all": {
+    "value": 0.130099,
+    "lower": 0.0498606,
+    "upper": 0.210318
+   },
+   "without_small_subjects": {
+    "value": 0.0625018,
+    "lower": -0.0232034,
+    "upper": 0.147559
+   }
+  }
+ },
+ "ablation": [
+  {
+   "left_out": "none",
+   "auroc": 0.68741,
+   "gap": 0.406509,
+   "lower": 0.368871,
+   "upper": 0.441751
+  },
+  {
+   "left_out": "high_school_biology",
+   "auroc": 0.685733,
+   "gap": 0.42654,
+   "lower": 0.3915,
+   "upper": 0.460398
+  },
+  {
+   "left_out": "high_school_macroeconomics",
+   "auroc": 0.684986,
+   "gap": 0.419199,
+   "lower": 0.383813,
+   "upper": 0.452808
+  },
+  {
+   "left_out": "high_school_mathematics",
+   "auroc": 0.688876,
+   "gap": 0.226468,
+   "lower": 0.180178,
+   "upper": 0.272149
+  },
+  {
+   "left_out": "high_school_psychology",
+   "auroc": 0.685188,
+   "gap": 0.416363,
+   "lower": 0.38008,
+   "upper": 0.450894
+  },
+  {
+   "left_out": "high_school_us_history",
+   "auroc": 0.681337,
+   "gap": 0.412736,
+   "lower": 0.376757,
+   "upper": 0.447734
+  },
+  {
+   "left_out": "high_school_world_history",
+   "auroc": 0.685069,
+   "gap": 0.412113,
+   "lower": 0.376148,
+   "upper": 0.447071
+  }
+ ],
+ "review_20": {
+  "qwen": {
+   "random": {
+    "reviewed": 289.0,
+    "errors_found": 124.474,
+    "recall": 0.199798,
+    "precision": 0.430706
+   },
+   "weighted": {
+    "reviewed": 289.0,
+    "errors_found": 137.0,
+    "recall": 0.219904,
+    "precision": 0.474048
+   },
+   "max_prob": {
+    "reviewed": 289.0,
+    "errors_found": 182.0,
+    "recall": 0.292135,
+    "precision": 0.629758
+   },
+   "output_only": {
+    "reviewed": 289.0,
+    "errors_found": 188.0,
+    "recall": 0.301766,
+    "precision": 0.650519
+   },
+   "probe": {
+    "reviewed": 289.0,
+    "errors_found": 168.0,
+    "recall": 0.269663,
+    "precision": 0.581315
+   },
+   "combined": {
+    "reviewed": 289.0,
+    "errors_found": 183.0,
+    "recall": 0.29374,
+    "precision": 0.633218
+   }
+  },
+  "smol": {
+   "random": {
+    "reviewed": 289.0,
+    "errors_found": 163.868,
+    "recall": 0.19984,
+    "precision": 0.567019
+   },
+   "weighted": {
+    "reviewed": 289.0,
+    "errors_found": 166.0,
+    "recall": 0.202439,
+    "precision": 0.574394
+   },
+   "max_prob": {
+    "reviewed": 289.0,
+    "errors_found": 210.0,
+    "recall": 0.256098,
+    "precision": 0.726644
+   },
+   "output_only": {
+    "reviewed": 289.0,
+    "errors_found": 204.0,
+    "recall": 0.24878,
+    "precision": 0.705882
+   },
+   "probe": {
+    "reviewed": 289.0,
+    "errors_found": 194.0,
+    "recall": 0.236585,
+    "precision": 0.67128
+   },
+   "combined": {
+    "reviewed": 289.0,
+    "errors_found": 209.0,
+    "recall": 0.254878,
+    "precision": 0.723183
+   }
+  }
+ },
+ "review_overlap_20": {
+  "qwen": {
+   "n_probe": 289,
+   "n_both": 136,
+   "n_probe_only": 153,
+   "n_max_prob_only": 153,
+   "errors_both": 91,
+   "errors_probe_only": 77,
+   "errors_max_prob_only": 91
+  },
+  "smol": {
+   "n_probe": 289,
+   "n_both": 100,
+   "n_probe_only": 189,
+   "n_max_prob_only": 189,
+   "errors_both": 71,
+   "errors_probe_only": 123,
+   "errors_max_prob_only": 139
+  }
+ },
+ "digits_to_words": {
+  "qwen": {
+   "words": {
+    "risk_change": {
+     "value": 0.0111816,
+     "lower": 0.00316643,
+     "upper": 0.0196037
+    },
+    "answer_changed": 0.19
+   },
+   "reversed": {
+    "risk_change": {
+     "value": 0.000475368,
+     "lower": -0.00934183,
+     "upper": 0.0106984
+    },
+    "answer_changed": 0.66
+   }
+  },
+  "smol": {
+   "words": {
+    "risk_change": {
+     "value": -0.0271059,
+     "lower": -0.0407603,
+     "upper": -0.0137286
+    },
+    "answer_changed": 0.35
+   },
+   "reversed": {
+    "risk_change": {
+     "value": 0.0274467,
+     "lower": 0.0107411,
+     "upper": 0.0442331
+    },
+    "answer_changed": 0.7
+   }
+  }
+ }
+}

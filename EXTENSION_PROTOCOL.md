@@ -116,6 +116,34 @@ and the idea came from Experiment 2.
 
 Leaving out mathematics removes both its high error rate and its numeric content, so this cannot say which one matters.
 
+## Second follow-up: mathematics with a matched error rate (RQ2)
+
+Written after every result above was known and before any probe below was trained. Post hoc: it reuses the same held-out questions. Only
+training labels were counted beforehand.
+
+- **Question.** Leaving out mathematics shrank Qwen's numeric gap. Was that because mathematics answers are often wrong (114 of 170), or
+  because of what the questions contain?
+- **Training sets.** All 850 questions from the other five subjects (259 wrong, 30.5%), plus 81 mathematics questions:
+  - *Matched:* all 56 right answers and 25 random wrong ones, so 30.9% are wrong.
+  - *Usual:* 27 random right and 54 random wrong answers, so 66.7% are wrong, as in the full subject (67.1%).
+  Both sets have the same size and the same amount of mathematics. They differ in the error rate.
+- **Repeats.** 100 random draws of each set, pilot seed. Block, penalty and all other settings stay frozen. The refits on all subjects and
+  without mathematics must first reproduce the earlier results.
+- **Main measure.** The numeric gap in risk percentile, as in the first follow-up. Percentiles are averaged over the 100 draws. D is the usual
+  gap minus the matched gap. T is the usual gap minus the gap without mathematics. Share = D / T.
+- **Interval.** Paired bootstrap of held-out questions within subject, with the refits held fixed. The spread over draws is reported separately.
+- **Secondary.** Macro AUROC on all held-out questions.
+
+| Result | Reading |
+|---|---|
+| Interval for T includes zero | Inconclusive: 81 questions are too few to recreate the effect |
+| Interval for D excludes zero, D is positive and the share is at least two thirds | The error rate is mainly responsible |
+| Interval for D includes zero, D is negative, or the share is at most one third | The error rate is not the main reason, which points to content |
+| Anything else | Both contribute |
+
+"Content" here means everything about the mathematics questions other than their error rate, not only their numbers. Matching also changes which
+questions remain: those Qwen gets right may be easier or look different.
+
 ## Supplementary checks (exploratory)
 
 Written after every result above was known, and before the code below was run. Rough values from an outside calculation had

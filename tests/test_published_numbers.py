@@ -63,9 +63,7 @@ def test_review_budget_matches_the_demo_and_uses_equal_budgets():
 
 @pytest.mark.parametrize("name", DOCS)
 def test_document_numbers_exist_and_links_resolve(name):
-    text = re.sub(
-        r"<!--.*?-->", "", (ROOT / name).read_text(), flags=re.S
-    )  # commented-out parts are not shown
+    text = (ROOT / name).read_text()
     assert unmatched(text, saved_values()) == []
     for link in re.findall(r"\]\((?!http|#)([^)#]+)\)", text):
         assert (ROOT / link).exists(), link

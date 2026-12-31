@@ -164,6 +164,11 @@ def layout(page, name):
         const m = a.parentElement.previousElementSibling.querySelector(".mark").getBoundingClientRect(), r = a.getBoundingClientRect();
         if (Math.abs(m.left - r.left) > 1 || Math.abs(m.right - r.right) > 1) out.push("axis does not line up with its chart");
       }
+      for (const d of document.querySelectorAll(".dial")) {
+        if (!seen(d)) continue;
+        const [r, f] = [".bed", ".face"].map((c) => d.querySelector(c).getBoundingClientRect());
+        if (Math.abs(r.top + r.bottom - f.top - f.bottom) > 2 || Math.abs(r.left + r.right - f.left - f.right) > 2) out.push("dial is off centre");
+      }
       for (const s of document.querySelectorAll(".scroll")) if (s.scrollWidth > s.clientWidth + 1) out.push("table scrolls sideways");
       for (const row of document.querySelectorAll(".plotrow:not(.axis)")) {
         const [a, m, v] = [...row.children].map((c) => c.getBoundingClientRect());
@@ -249,7 +254,7 @@ def behaviour(base):
         links = set(page.eval_on_selector_all("a[href^=http]", "a => a.map(x => x.href)"))
         check(
             page.request.get(f"{base}/paper.pdf").headers["content-type"] == "application/pdf",
-            "Read paper does not serve a PDF",
+            "the paper link does not serve a PDF",
         )
         for k, view in enumerate(VIEWS):  # keyboard navigation
             page.locator("nav a").nth(k).focus()

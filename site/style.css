@@ -84,7 +84,7 @@ button, select, input[type=search] { font: inherit; color: inherit; max-width: 1
 .dial { position: relative; width: 132px; flex: none; margin: 0; text-align: center; }
 .dial.big { width: 190px; margin: 0 auto 20px; }
 .dial svg { display: block; width: 100%; transform: rotate(-90deg); overflow: visible; } .dial circle { fill: none; stroke-width: 7; stroke-linecap: round; } .dial .bed { stroke: var(--well); }
-.dial .face { position: absolute; inset: 17% 17% auto; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; background: var(--card); box-shadow: var(--up-s); font-size: 1.35rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.dial .face { position: absolute; inset: 0 17% auto; margin-top: 17%; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; background: var(--card); box-shadow: var(--up-s); font-size: 1.35rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .dial.big .face { font-size: 1.9rem; } .dial .face small { font-size: .75rem; font-weight: 500; color: var(--soft); }
 .dial figcaption { margin-top: 10px; font-size: .75rem; line-height: 1.35; color: var(--soft); }
 

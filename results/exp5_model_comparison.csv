@@ -1,0 +1,5 @@
+questions,method,estimate,lower,upper,n,subjects,excluded_subjects
+all,probe,0.130099,0.0498606,0.210318,533,10,
+all,max_prob,0.115428,0.0396421,0.192118,533,10,
+without_small_subjects,probe,0.0625018,-0.0232034,0.147559,402,7,computer_security;logical_fallacies;world_religions
+without_small_subjects,max_prob,0.089178,0.0111732,0.170841,402,7,computer_security;logical_fallacies;world_religions

@@ -1,0 +1,3 @@
+model,budget,n_probe,n_max_prob,n_both,n_probe_only,n_max_prob_only,errors_both,errors_probe_only,errors_max_prob_only,precision_both,precision_probe_only,precision_max_prob_only,overlap_coefficient,jaccard,n_both_if_unrelated
+qwen,0.2,289,289,136,153,153,91,77,91,0.669118,0.503268,0.594771,0.470588,0.307692,57.7603
+smol,0.2,289,289,100,189,189,71,123,139,0.71,0.650794,0.73545,0.346021,0.209205,57.7603

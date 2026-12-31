@@ -1,10 +1,9 @@
-"""Write site/data.json and copy the paper for the demo. Held-out questions only; no model is run.
+"""Write site/data.json for the demo. Held-out questions only; no model is run.
 
 The file contains MMLU question text, so Git ignores it. Rebuild it before serving or deploying the site.
 """
 
 import json
-import shutil
 
 import pandas as pd
 from audit_patterns_rules import is_numeric
@@ -57,4 +56,3 @@ for model, m in scored.groupby("model"):
 path = ROOT / "site" / "data.json"
 path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
 print(f"{path}: {len(ids)} questions, {path.stat().st_size / 1e6:.1f} MB")
-shutil.copyfile(ROOT / "RESEARCH_REPORT.pdf", ROOT / "site" / "paper.pdf")

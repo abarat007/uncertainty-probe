@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 SITE = ROOT / "site"
-UPLOAD = {"index.html", "style.css", "app.js", "logic.js", "ui.js", "research.js", "data.json", "research_summary.json", "paper.pdf",
+UPLOAD = {"index.html", "style.css", "app.js", "logic.js", "ui.js", "research.js", "data.json", "research_summary.json",
           "mmlu-license.txt", "fonts", "vercel.json"}  # fmt: skip
 VIEWS = ("research", "play", "explore", "flag", "types")
 SIZES = ((1440, 900), (1280, 800), (1024, 768), (390, 844), (375, 812), (360, 800))
@@ -96,14 +96,9 @@ def check_files(folder: Path) -> None:
         summary == json.loads(json.dumps(site_summary.build())),
         "research_summary.json is out of date. Run: uv run python -m extension.site_summary",
     )
-    check(
-        (folder / "paper.pdf").read_bytes() == (ROOT / "RESEARCH_REPORT.pdf").read_bytes(),
-        "paper.pdf is not the current report",
-    )
-    check((folder / "paper.pdf").read_bytes().startswith(b"%PDF"), "paper.pdf is not a PDF")
 
     private = re.compile(
-        r"/Users/|RESEARCH_GUIDE|Probe_Spec|[\w.]+@[\w]+\.edu|\bMATS\b|matsprogram|api[_-]?key|secret"
+        r"/Users/|RESEARCH_GUIDE|RESEARCH_REPORT|paper\.pdf|Probe_Spec|[\w.]+@[\w]+\.edu|\bMATS\b|matsprogram|api[_-]?key|secret"
     )
     for path in folder.rglob("*"):
         if path.suffix in (".js", ".html", ".css", ".json", ".txt") and path.name != "data.json":
@@ -252,10 +247,7 @@ def behaviour(base):
         ):
             check(value in body, f"Research page does not show {value}")
         links = set(page.eval_on_selector_all("a[href^=http]", "a => a.map(x => x.href)"))
-        check(
-            page.request.get(f"{base}/paper.pdf").headers["content-type"] == "application/pdf",
-            "the paper link does not serve a PDF",
-        )
+        check(page.request.get(f"{base}/paper.pdf").status == 404, "the paper is public")
         for k, view in enumerate(VIEWS):  # keyboard navigation
             page.locator("nav a").nth(k).focus()
             page.keyboard.press("Enter")

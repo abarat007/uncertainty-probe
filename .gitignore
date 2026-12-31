@@ -10,7 +10,9 @@ artifacts/
 data/
 report/
 site/data.json
-site/paper.pdf
 # Personal study and planning notes, kept on this machine only
 /RESEARCH_GUIDE.md
+/RESEARCH_REPORT.md
+/RESEARCH_REPORT.pdf
+/scripts/build_report.py
 /Uncertainty_Probe_Spec.md

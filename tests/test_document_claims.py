@@ -14,6 +14,14 @@ LEFT_OUT = {"Nothing (original)": "none", "Mathematics": "high_school_mathematic
             "Psychology": "high_school_psychology", "US history": "high_school_us_history", "World history": "high_school_world_history"}  # fmt: skip
 MODELS = ("qwen", "smol")
 
+PAPER = "RESEARCH_REPORT.md"  # kept on the author's machine, so absent from a fresh checkout
+needs_paper = pytest.mark.skipif(not (ROOT / PAPER).exists(), reason="the paper is not published")
+
+
+def present(*rows):
+    """Leave out rows about the paper when it is absent."""
+    return [r for r in rows if (r if isinstance(r, str) else r[0]) != PAPER or (ROOT / PAPER).exists()]
+
 
 def read(name):
     return pd.read_csv(RESULTS / f"{name}.csv")
@@ -67,7 +75,7 @@ def cell(value, low, high, plus=False, places=3):
     [
         ("README.md", "Macro AUROC [95%", 6),
         ("RESULTS.md", "Macro AUROC [95%", 8),
-        ("RESEARCH_REPORT.md", "Method", 6),
+        pytest.param("RESEARCH_REPORT.md", "Method", 6, marks=needs_paper),
     ],
 )
 def test_auroc_tables(doc, header, n):
@@ -79,7 +87,9 @@ def test_auroc_tables(doc, header, n):
             assert text == cell(r.macro_auroc, r.lower, r.upper), (doc, name, model)
 
 
-@pytest.mark.parametrize("doc,order", [("RESULTS.md", 4), ("RESEARCH_REPORT.md", 4)])
+@pytest.mark.parametrize(
+    "doc,order", [("RESULTS.md", 4), pytest.param("RESEARCH_REPORT.md", 4, marks=needs_paper)]
+)
 def test_review_tables(doc, order):
     rows = find(doc, "Method", "recall" if doc == "RESULTS.md" else "Recall")
     assert len(rows) == 6
@@ -101,7 +111,7 @@ def test_review_tables(doc, order):
 
 
 def test_ablation_tables():
-    for doc, scale, places in (("RESULTS.md", 1, 3), ("RESEARCH_REPORT.md", 100, 1)):
+    for doc, scale, places in present(("RESULTS.md", 1, 3), ("RESEARCH_REPORT.md", 100, 1)):
         rows = find(doc, "Left out", "Macro AUROC")
         assert {r[0] for r in rows} == set(LEFT_OUT)
         for row in rows:
@@ -137,7 +147,7 @@ def test_matched_error_rate_tables():
         "Usual error rate": "usual",
         "Matched error rate": "matched",
     }
-    for doc, scale, places in (("RESULTS.md", 1, 3), ("RESEARCH_REPORT.md", 100, 1)):
+    for doc, scale, places in present(("RESULTS.md", 1, 3), ("RESEARCH_REPORT.md", 100, 1)):
         rows = find(doc, "Mathematics in training", "Questions")
         assert {r[0] for r in rows} == set(names)
         for name, n, rate, gap, auc in rows:
@@ -158,7 +168,7 @@ def test_overlap_tables():
         "only by the probe": "n_probe_only",
         "only by maximum probability": "n_max_prob_only",
     }
-    for doc, header in (("RESULTS.md", "Selected"), ("RESEARCH_REPORT.md", "")):
+    for doc, header in present(("RESULTS.md", "Selected"), ("RESEARCH_REPORT.md", "")):
         rows = {
             r[0].lower().removeprefix("selected ").removeprefix("by "): r[1:]
             for t in tables(doc)
@@ -181,7 +191,7 @@ def test_overlap_tables():
 
 
 def test_direct_model_comparison_tables():
-    for doc in ("RESULTS.md", "RESEARCH_REPORT.md"):
+    for doc in present("RESULTS.md", "RESEARCH_REPORT.md"):
         for row, questions in zip(
             find(doc, "Questions", "Subjects"), ("all", "without_small_subjects"), strict=True
         ):
@@ -190,6 +200,7 @@ def test_direct_model_comparison_tables():
                 assert text == cell(r.estimate, r.lower, r.upper, True) and row[1] == str(r.subjects)
 
 
+@needs_paper
 def test_disagreement_tables():
     rows = {r[0]: r for r in find("RESEARCH_REPORT.md", "Score", "Disagreement")}
     for model, label in (("qwen", "Qwen"), ("smol", "SmolLM2")):
@@ -221,14 +232,14 @@ def test_headline_sentences():
         f"finds Qwen's errors with AUROC {text['qwen']}. SmolLM2's is near chance at {text['smol']}"
         in flat("README.md")
     )
-    assert (
+    assert not present("RESEARCH_REPORT.md") or (
         f"Qwen's probe retained predictive information about Qwen's errors: {text['qwen']}. SmolLM2's probe was near chance: {text['smol']}"
         in flat("RESEARCH_REPORT.md")
     )
-    for doc in ("README.md", "RESULTS.md", "RESEARCH_REPORT.md"):
+    for doc in present("README.md", "RESULTS.md", "RESEARCH_REPORT.md"):
         assert f"about {cut:.0f}%" in flat(doc), doc
     aurocs = f"({before.macro_auroc:.3f} to {after.macro_auroc:.3f})"
-    assert aurocs in flat("RESEARCH_REPORT.md") and aurocs in flat("RESULTS.md")
+    assert all(aurocs in flat(doc) for doc in present("RESEARCH_REPORT.md", "RESULTS.md"))
     r = {
         m: pick("exp3_review_budget", model="qwen", method=m, allocation="within_subject", budget=0.2)
         for m in ("probe", "max_prob")
@@ -242,6 +253,7 @@ def test_headline_sentences():
     assert f"only {shared.n_both} of {shared.n_probe} are shared" in flat("README.md")
 
 
+@needs_paper
 def test_counts_in_the_report():
     n = read("exp1_groups").set_index("group").n
     assert (
@@ -255,7 +267,12 @@ def test_counts_in_the_report():
 
 @pytest.mark.parametrize(
     "doc",
-    ["README.md", "RESULTS.md", "RESEARCH_REPORT.md", "site/app.js", "site/research.js", "site/index.html"],
+    [
+        *present("README.md", "RESULTS.md", "RESEARCH_REPORT.md"),
+        "site/app.js",
+        "site/research.js",
+        "site/index.html",
+    ],
 )
 def test_no_overclaiming(doc):
     text = flat(doc).lower()

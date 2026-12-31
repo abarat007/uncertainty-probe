@@ -16,13 +16,13 @@ from uncertainty.pipeline import load_models
 
 from .common import (
     MODELS,
-    PILOT,
     RESULTS,
     ROOT,
     add_risk_percentiles,
     interval,
     load_heldout,
     numeric_question_ids,
+    pilot_run,
     save_json,
     save_table,
     stratified_bootstrap,
@@ -34,8 +34,8 @@ ORDER = ["verbal", "weighted", "p_false", "surface", "max_prob", "output_only", 
 def walkthrough(model: str, item: str = "high_school_chemistry/test/37") -> dict:
     """Every saved number for one question, as a worked example. No question text."""
     ids = pd.read_parquet(ROOT / "data" / "split_manifest.parquet").item_id.tolist()
-    obs, features = load_cache(PILOT / "cache" / model, ids)
-    i, probe = ids.index(item), load_models(PILOT / "fits" / f"{model}.npz")["probe"]
+    obs, features = load_cache(pilot_run() / "cache" / model, ids)
+    i, probe = ids.index(item), load_models(pilot_run() / "fits" / f"{model}.npz")["probe"]
     row = add_risk_percentiles(load_heldout(), ("probe", "max_prob", "weighted"))
     mine = row[(row.model == model) & (row.subject == item.split("/")[0])]
     row = mine[mine.item_id == item].iloc[0]
@@ -55,20 +55,14 @@ def walkthrough(model: str, item: str = "high_school_chemistry/test/37") -> dict
     }  # fmt: skip
 
 
-def main() -> None:
-    saved = pd.read_csv(PILOT / "metrics.csv")
-    saved = saved[(saved.split == "ood_test") & (saved.metric == "macro_auroc")]
+def method_table() -> pd.DataFrame:
+    """Each method's macro AUROC with an interval, plus per-subject values for the two headline methods."""
     rows, subjects = [], []
     for model, m in load_heldout().groupby("model"):
         y, s, strata = m.y.to_numpy(), m.subject.to_numpy(), (m.subject + "|" + m.y.astype(str)).to_numpy()
         for method in ORDER:
             r = m[method].to_numpy(float)
-            rows_used = "valid_report" if method == "verbal" else "all"
-            published = saved[
-                (saved.model == model) & (saved.method == method) & (saved.subset == rows_used)
-            ].estimate.item()
             value = macro_auroc(y, r, s)
-            assert abs(value - published) < 1e-12, f"{model} {method} differs from the pilot"
             low, high = interval(
                 stratified_bootstrap(strata, lambda i, y=y, r=r, s=s: macro_auroc(y[i], r[i], s[i]))
             )
@@ -78,28 +72,62 @@ def main() -> None:
                 for name, v in subject_aurocs(y, r, s).items():
                     e = int(y[s == name].sum())
                     subjects.append({"model": model, "method": method, "subject": name, "auroc": v, "errors": e, "correct": int((s == name).sum()) - e})  # fmt: skip
-    save_table("pilot_performance", rows)
     save_table("pilot_by_subject", subjects)
+    return save_table("pilot_performance", rows)
 
-    contrasts = pd.read_csv(PILOT / "contrasts.csv")  # copied, not recomputed
+
+def check_against_pilot(table: pd.DataFrame) -> None:
+    """The values above must equal the ones the pilot saved when it was evaluated."""
+    saved = pd.read_csv(pilot_run() / "metrics.csv")
+    saved = saved[(saved.split == "ood_test") & (saved.metric == "macro_auroc")]
+    for r in table.itertuples():
+        rows_used = "valid_report" if r.method == "verbal" else "all"
+        pilot = saved[(saved.model == r.model) & (saved.method == r.method) & (saved.subset == rows_used)]
+        assert abs(r.macro_auroc - pilot.estimate.item()) < 1e-12, (
+            f"{r.model} {r.method} differs from the pilot"
+        )
+
+
+def probe_selection() -> dict:
+    """Chosen block and penalty, the shuffled-label control, and the spread when the probe is refitted."""
+    chosen = json.loads((pilot_run() / "selection.json").read_text())
+    spread = json.loads((pilot_run() / "gates.json").read_text())["training_variability"]
+    return {m: {"blocks_compared": s["layers"], "n_blocks": s["n_blocks"], **s["chosen"]["probe"],
+                "shuffled_label_cv_macro_auroc": sum(s["permutation_cv_macro_auroc"]) / len(s["permutation_cv_macro_auroc"]),
+                "refits_probe_minus_weighted": spread[m]["probe_vs_weighted"]} for m, s in chosen.items()}  # fmt: skip
+
+
+def main() -> None:
+    table = method_table()
+    check_against_pilot(table)
+
+    contrasts = pd.read_csv(pilot_run() / "contrasts.csv")  # copied, not recomputed
     contrasts = contrasts[(contrasts.split == "ood_test") & (contrasts.subjects == "all_heldout")]
     keep = ["model", "contrast", "role", "delta", "lower", "upper", "n", "status"]
     save_table("pilot_contrasts", contrasts[keep])
 
     # Where the probe's training errors came from: used to interpret Experiment 2.
-    train = pd.read_parquet(PILOT / "scored.parquet").query("split == 'train'")
+    train = pd.read_parquet(pilot_run() / "scored.parquet").query("split == 'train'")
     train = train.assign(numeric=train.item_id.isin(numeric_question_ids()))
     parts = []
     for scope in ("subject", "numeric"):
         g = train.groupby(["model", scope]).y.agg(n="size", error_rate="mean").reset_index()
         parts.append(g.rename(columns={scope: "group"}).assign(scope=scope))
     save_table("pilot_training_errors", pd.concat(parts)[["model", "scope", "group", "n", "error_rate"]])
-    gates = json.loads((PILOT / "gates.json").read_text())["gates"]
+    gates = json.loads((pilot_run() / "gates.json").read_text())["gates"]
     save_json(
         RESULTS / "pilot_reply_quality.json", gates
     )  # reply coverage and how often one number was repeated
+    save_json(RESULTS / "pilot_probe_selection.json", probe_selection())
+    calibration = pd.read_csv(pilot_run() / "metrics.csv").query(
+        "split == 'ood_test' and scope == 'ALL' and subset == 'all' and metric in ['pooled_auroc', 'brier', 'ece']"
+    )
+    calibration = calibration[
+        calibration.method.isin(["weighted", "max_prob", "output_only", "probe", "combined"])
+    ]
+    save_table("pilot_calibration", calibration[["model", "method", "metric", "estimate", "n"]])
     save_json(RESULTS / "walkthrough.json", {m: walkthrough(m) for m in MODELS})
-    print(pd.DataFrame(rows).round(3).to_string(index=False))
+    print(table.round(3).to_string(index=False))
 
 
 if __name__ == "__main__":

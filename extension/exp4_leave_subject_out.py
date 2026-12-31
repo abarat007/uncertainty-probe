@@ -14,7 +14,7 @@ from uncertainty.fit import fit_logistic, score, sigmoid
 from uncertainty.metrics import macro_auroc
 from uncertainty.pipeline import load_models
 
-from .common import CFG, PILOT, ROOT, interval, numeric_question_ids, save_table, stratified_bootstrap
+from .common import CFG, ROOT, interval, numeric_question_ids, pilot_run, save_table, stratified_bootstrap
 from .exp2a_numeric_existing import within_subject_gap
 
 MATHS = "high_school_mathematics"
@@ -33,10 +33,10 @@ def reading(original: float, maths: float, controls: list[float]) -> str:
 
 def main(model: str = "qwen") -> None:
     ids = pd.read_parquet(ROOT / "data" / "split_manifest.parquet").item_id.tolist()
-    _, features = load_cache(PILOT / "cache" / model, ids)
-    saved = load_models(PILOT / "fits" / f"{model}.npz")["probe"]
+    _, features = load_cache(pilot_run() / "cache" / model, ids)
+    saved = load_models(pilot_run() / "fits" / f"{model}.npz")["probe"]
     x = features[saved["layer"]]
-    scored = pd.read_parquet(PILOT / "scored.parquet").query("model == @model").set_index("item_id")
+    scored = pd.read_parquet(pilot_run() / "scored.parquet").query("model == @model").set_index("item_id")
     train, test = scored[scored.split == "train"], scored[scored.split == "ood_test"]
     row = {item: i for i, item in enumerate(ids)}
     x_train, x_test = x[[row[i] for i in train.index]], x[[row[i] for i in test.index]]

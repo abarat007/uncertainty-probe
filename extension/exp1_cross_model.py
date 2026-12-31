@@ -12,12 +12,15 @@ from uncertainty.metrics import auroc, macro_auroc, paired_bootstrap, subject_au
 
 from .common import (
     DRAWS,
+    FROM_PUBLISHED,
     METHODS,
+    RESULTS,
     ROOT,
     SEED,
     interval,
     load_heldout,
     numeric_question_ids,
+    pilot_run,
     save_table,
     stratified_bootstrap,
 )
@@ -38,7 +41,8 @@ def match_models(scored: pd.DataFrame) -> pd.DataFrame:
     if set(qwen.item_id) != set(smol.item_id):
         raise ValueError("the two models did not answer the same questions")
     both = qwen.merge(smol, on="item_id", suffixes=("_qwen", "_smol"), validate="1:1")
-    for column in ("subject", "split", "gold"):
+    shared = [c for c in ("subject", "split", "gold", "numeric_choices") if c in qwen]
+    for column in shared:
         if (both[f"{column}_qwen"] != both[f"{column}_smol"]).any():
             raise ValueError(f"matched questions disagree on {column}")
         both = both.rename(columns={f"{column}_qwen": column}).drop(columns=f"{column}_smol")
@@ -51,12 +55,10 @@ def check_same_text() -> None:
     from uncertainty.cache import load_cache
     from uncertainty.config import read_json, sha256_file
 
-    from .common import PILOT
-
-    run = read_json(PILOT / "run.json")
+    run = read_json(pilot_run() / "run.json")
     assert sha256_file(ROOT / "data" / "questions.parquet") == run["data_hashes"]["questions.parquet"]
     ids = pd.read_parquet(ROOT / "data" / "split_manifest.parquet").item_id.tolist()
-    q, s = (load_cache(PILOT / "cache" / m, ids)[0] for m in ("qwen", "smol"))
+    q, s = (load_cache(pilot_run() / "cache" / m, ids)[0] for m in ("qwen", "smol"))
     for column in ("item_id", "stem_chars", "option_chars"):
         assert (q[column].to_numpy() == s[column].to_numpy()).all(), column
 
@@ -75,7 +77,8 @@ def difference_row(rows: pd.DataFrame, a: tuple, b: tuple, label: dict) -> dict:
 
 
 def main() -> None:
-    check_same_text()
+    if not FROM_PUBLISHED:  # the public file has no question text; this was checked when it was made
+        check_same_text()
     both = match_models(load_heldout())
     assert len(both) == 1446
 
@@ -160,7 +163,7 @@ def main() -> None:
     save_table("exp1_question_type_check", checks)
     print(pd.DataFrame(checks).round(3).to_string(index=False))
     for name in ("exp1_groups", "exp1_own_vs_other", "exp1_disagreement", "exp1_contrasts"):
-        print(f"\n{name}\n", pd.read_csv(ROOT / "results" / f"{name}.csv").round(3).to_string(index=False))
+        print(f"\n{name}\n", pd.read_csv(RESULTS / f"{name}.csv").round(3).to_string(index=False))
 
 
 if __name__ == "__main__":

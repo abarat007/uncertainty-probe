@@ -16,7 +16,7 @@ from uncertainty.fit import score, sigmoid
 from uncertainty.models import load_adapter
 from uncertainty.pipeline import load_models
 
-from .common import CFG, OUT, PILOT, ROOT, load_heldout, save_json
+from .common import CFG, OUT, ROOT, load_heldout, pilot_run, save_json
 from .exp2b_items import versions
 
 
@@ -52,7 +52,7 @@ def check_against_pilot(adapter, probe: dict, n: int = 20) -> dict:
 
 def main(name: str) -> None:
     adapter = load_adapter(name, read_json(ROOT / "configs" / "resources.lock.json"), CFG)
-    probe = load_models(PILOT / "fits" / f"{name}.npz")["probe"]
+    probe = load_models(pilot_run() / "fits" / f"{name}.npz")["probe"]
     check = check_against_pilot(adapter, probe)
     print(name, "pilot check", check, flush=True)
     rows = []

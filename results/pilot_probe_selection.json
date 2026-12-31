@@ -1,0 +1,42 @@
+{
+ "qwen": {
+  "blocks_compared": [
+   6,
+   13,
+   20,
+   27
+  ],
+  "c": 0.0001,
+  "c_at_grid_edge": true,
+  "cv_macro_auroc": 0.7210714908092255,
+  "layer": 27,
+  "n_blocks": 28,
+  "refits_probe_minus_weighted": {
+   "median": 0.15595856106197403,
+   "p2.5": 0.14786570415245648,
+   "p97.5": 0.16375071249232304,
+   "refits": 50
+  },
+  "shuffled_label_cv_macro_auroc": 0.5705517991420372
+ },
+ "smol": {
+  "blocks_compared": [
+   5,
+   11,
+   17,
+   23
+  ],
+  "c": 0.001,
+  "c_at_grid_edge": false,
+  "cv_macro_auroc": 0.648793088723967,
+  "layer": 17,
+  "n_blocks": 24,
+  "refits_probe_minus_weighted": {
+   "median": 0.11750386292694887,
+   "p2.5": 0.10547738875825789,
+   "p97.5": 0.1319067518273185,
+   "refits": 50
+  },
+  "shuffled_label_cv_macro_auroc": 0.5110914276468471
+ }
+}

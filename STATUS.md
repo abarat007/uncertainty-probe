@@ -11,7 +11,7 @@
 | Fitting | Done; permutation control explained before test labels were opened |
 | Evaluation, figures | Done once; all 71 checks in `scripts/verify_artifacts.py` pass |
 | Error audit | Done (post hoc, descriptive); kept in the local `report/` folder |
-| Demo site | Works locally (`site/`) with its redesigned UI; not deployed |
+| Demo site | Live at https://uncertainty-probe.vercel.app, deployed from `site/` with the Vercel CLI |
 | Extension protocol | Committed before any extension result was computed; later additions are logged in it |
 | Experiment 1, cross-model errors | Done (post hoc) |
 | Experiment 2, numeric formatting | Done: subgroup analysis (exploratory) and 100 fresh questions (new experiment) |
@@ -31,5 +31,5 @@
 
 ## Next
 
-- Not done: deploying the demo, rotating option order.
+- Not done: rotating option order.
 - The demo shows pilot results only.

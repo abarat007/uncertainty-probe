@@ -4,6 +4,8 @@ A simple classifier trained on a language model's hidden states can often predic
 It is tempting to conclude that the model "knows" it is unsure. But the classifier might only recognise questions that are
 hard for any model. This project separates the two, using two small models and 1,446 questions from subjects the classifier never saw.
 
+**[Try the interactive demo](https://uncertainty-probe.vercel.app)** (pilot results)
+
 > **When a linear probe predicts that a language model will make a mistake, is it detecting uncertainty specific to that
 > model, or recognisable characteristics of difficult questions?**
 
@@ -92,9 +94,17 @@ per-question outputs stay in `data/` and `artifacts/`, outside Git.
 
 ## Report and demo
 
-- **Interactive demo of the pilot results,** run locally for now:
+- **Interactive demo of the pilot results:** [uncertainty-probe.vercel.app](https://uncertainty-probe.vercel.app)
+
+To run the demo locally:
 
 ```bash
 uv run python scripts/build_site.py       # writes site/data.json from the finished run
 python3 -m http.server 4173 --directory site   # then open http://localhost:4173
+```
+
+To publish a new version, deploy from `site/`. A GitHub import would miss `site/data.json`, which Git ignores:
+
+```bash
+cd site && npx vercel deploy --prod --project uncertainty-probe
 ```

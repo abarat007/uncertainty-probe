@@ -1,6 +1,6 @@
 # Status
 
-**The pilot and three extensions are complete.** Results are in [RESULTS.md](RESULTS.md).
+**The pilot, the extensions and two supplementary checks are complete.** Results are in [RESULTS.md](RESULTS.md).
 
 | Stage | State |
 |---|---|
@@ -17,7 +17,8 @@
 | Experiment 2, numeric formatting | Done: subgroup analysis (exploratory) and 100 fresh questions (new experiment) |
 | Experiment 3, review budgets | Done (post hoc) |
 | Follow-up, Qwen's probe without mathematics | Done (post hoc): mathematics explains part of the numeric gap. See `RESULTS.md` |
-| Written report and guide | Done; kept locally, not in Git |
+| Supplementary checks | Done (exploratory): direct comparison of the two probes, and overlap of flagged answers |
+| Reproduction from saved predictions | Done: `python -m extension.reproduce_analysis` rebuilds 16 tables with no model |
 
 ## Smoke findings (Apple M4 Max, MPS, float32)
 
@@ -33,4 +34,4 @@
 ## Next
 
 - Not done: rotating option order.
-- The demo shows pilot results only.
+- Not done: a repeat of the mathematics ablation with matched error rates, or any test on new data.

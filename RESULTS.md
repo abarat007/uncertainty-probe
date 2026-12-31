@@ -7,8 +7,14 @@ for multiple comparisons. The plan and later additions are in [EXTENSION_PROTOCO
 | Research question | Short answer |
 |---|---|
 | RQ1. Do activations beat output probabilities? | No clear gain in either model |
-| RQ2. Model-specific errors or question features? | Both for Qwen; little sign of model-specific signal for SmolLM2 |
+| RQ2. Model-specific errors or question features? | Signs of both for Qwen; little model-specific signal for SmolLM2 |
 | RQ3. Do activations help when review is limited? | Better than stated confidence, no better than answer probability |
+
+**Main finding.** Leaving mathematics out of probe training cut Qwen's numeric risk gap by about 44%, while overall macro AUROC
+barely moved (0.687 to 0.689). See [the ablation](#follow-up-qwens-probe-without-mathematics-post-hoc).
+
+Everything except the digits-to-words tables and the ablation can be recomputed from saved predictions, with no model:
+`uv run python -m extension.reproduce_analysis`. Column definitions are in [results/README.md](results/README.md).
 
 ## Original pilot (frozen experiment)
 
@@ -80,8 +86,20 @@ Added after seeing the results, to test whether question type explains them:
 | Without numeric (n = 476) | Surface features | 0.513 [0.450, 0.575] | 0.517 [0.455, 0.582] |
 
 **Reading.** Qwen's probe carries information about Qwen's own errors, even without numeric questions. SmolLM2's probe is near
-chance once shared difficulty is removed. Maximum probability is at least as specific in both models. This is evidence about
-specificity, not about self-awareness.
+chance on the questions where the models differ. Maximum probability is at least as specific in both models. This design reduces
+shared difficulty but does not eliminate it, and it says nothing about self-awareness.
+
+**Do the two probes differ from each other?** (supplementary, exploratory) Separate intervals do not answer this. The difference below is
+Qwen's score for Qwen's errors minus SmolLM2's score for SmolLM2's errors, with the same resampled questions for both models.
+
+| Questions | Subjects | Activation probe | Max answer probability |
+|---|---|---|---|
+| All 533 disagreement questions | 10 | +0.130 [0.050, 0.210] | +0.115 [0.040, 0.192] |
+| 402, without small subjects | 7 | +0.063 [−0.023, 0.148] | +0.089 [0.011, 0.171] |
+
+Qwen's own errors are easier to find with either score. The probe result depends partly on three subjects with few questions in one
+group (computer security, logical fallacies, world religions): without them the interval includes zero. This compares how predictable
+errors are. It does not show that either model is more aware of its mistakes.
 
 ![Cross-model comparison](figures/fig2_cross_model.png)
 
@@ -133,7 +151,7 @@ Percentile differences describe ranking. They are not calibration errors.
 
 | Model | Reading rule fixed in advance | Comment |
 |---|---|---|
-| Qwen | Opposite of the formatting explanation | Digits in the options do not cause the high risk |
+| Qwen | Opposite of the formatting explanation | Weakens the idea that digit characters in the options are the main cause |
 | SmolLM2 | Formatting explains much of the pattern | Treat with caution: the pilot gap is small, and reversing the options moves the score as far |
 
 **Examples,** chosen by rule: largest fall, median and largest rise in probe risk when options are spelled out. Questions are paraphrased.
@@ -176,6 +194,14 @@ within subject, on the same 1,446 held-out questions. The refit on all six subje
 | Psychology | 0.386 | +0.416 [0.380, 0.451] | +0.010 [0.005, 0.015] | +0.141 | 0.685 |
 | US history | 0.382 | +0.413 [0.377, 0.448] | +0.006 [0.001, 0.011] | +0.141 | 0.681 |
 | World history | 0.387 | +0.412 [0.376, 0.447] | +0.006 [0.002, 0.009] | +0.139 | 0.685 |
+
+![Training ablation](figures/fig6_training_ablation.png)
+
+**Why it matters.** The two probes have nearly the same overall AUROC but treat numeric questions very differently. An average score
+can hide this. The AUROCs are point estimates, so this is not a claim that they are equal.
+
+**What changes when mathematics is left out.** Most numeric training questions go, the training error rate falls from 0.366 to 0.305,
+one kind of subject disappears, and the training set shrinks from 1,020 to 850. The controls make size alone an unlikely cause.
 
 **Reading.** By the rule fixed before training, mathematics explains part of the gap. Leaving it out shrank the gap a lot, and no
 other subject did. More than half remains, and why is not known. This test cannot separate mathematics' high error rate
@@ -242,6 +268,27 @@ Share of errors found, ranking all questions together (supplementary):
 to the output-only classifier shows no clear gain either.
 
 ![Review budgets](figures/fig4_review_budget.png)
+
+### Do the probe and maximum probability pick the same answers? (supplementary, exploratory)
+
+At the 20% budget within each subject, with errors in brackets:
+
+| Selected | Qwen | SmolLM2 |
+|---|---|---|
+| By each method | 289 | 289 |
+| By both | 136 (91) | 100 (71) |
+| Only by the probe | 153 (77) | 189 (123) |
+| Only by maximum probability | 153 (91) | 189 (139) |
+| Precision, only by the probe | 50.3% | 65.1% |
+| Precision, only by maximum probability | 59.5% | 73.5% |
+| Overlap coefficient | 0.471 | 0.346 |
+| Jaccard similarity | 0.308 | 0.209 |
+
+The overlap coefficient divides the shared answers by the size of the smaller selection. Jaccard similarity divides them by all answers
+picked by either method. Unrelated selections would share about 58.
+
+**Reading.** Methods with similar aggregate performance can prioritise substantially different answers for review. This does not mean that
+combining them must help: the combined classifier above showed no clear gain.
 
 ## Results by subject
 

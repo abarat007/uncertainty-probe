@@ -92,7 +92,7 @@ uv run python -m extension.check_numbers  # every number in the documents agains
 A new pilot run gets a new dated folder: point `PILOT` in `extension/common.py` to it. Question text, activations and
 per-question outputs stay in `data/` and `artifacts/`, outside Git.
 
-## Report and demo
+<!---## Report and demo
 
 - **Interactive demo of the pilot results:** [uncertainty-probe.vercel.app](https://uncertainty-probe.vercel.app)
 
@@ -102,6 +102,7 @@ To run the demo locally:
 uv run python scripts/build_site.py       # writes site/data.json from the finished run
 python3 -m http.server 4173 --directory site   # then open http://localhost:4173
 ```
+-->
 
 To publish a new version, deploy from `site/`. A GitHub import would miss `site/data.json`, which Git ignores:
 

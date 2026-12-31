@@ -230,7 +230,7 @@ function types() {
         ? "Writing numbers as words did not lower the risk given by Qwen's probe, so digit characters in the options are probably not the main cause."
         : "Writing numbers as words lowered the risk given by SmolLM2's probe slightly. Reversing the options moved it about as far the other way."),
       el("p", { class: "soft small" }, "Risk runs from 0 to 1. Brackets show 95% intervals. Words also change how the text is split into tokens and how long it is, so this is not a perfectly clean test."),
-      el("p", {}, "A later test found part of the cause in the probe's training data: ", el("a", { href: "#research", onclick: () => { goTo = "ablation"; } }, "see the mathematics result"), ".")),
+      el("p", {}, "Later tests traced the high risk to how often the mathematics questions in the probe's training set were answered wrongly: ", el("a", { href: "#research", onclick: () => { goTo = "ablation"; } }, "see the mathematics result"), ".")),
     el("p", { class: "soft small" }, "The numeric and letter patterns were found after the results were known."));
 }
 

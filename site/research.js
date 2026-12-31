@@ -29,7 +29,8 @@ function performance(s) {
 
 function ablation(s) {
   const all = s.ablation.find((r) => r.left_out === "none"), maths = s.ablation.find((r) => r.left_out === MATHS);
-  const range = { min: 0, max: 50, ref: 100 * all.gap, ticks: [[0, "0"], [25, "25"], [50, "50"]] };
+  const range = { min: -5, max: 50, ref: 100 * all.gap, ticks: [[0, "0"], [25, "25"], [50, "50"]] };
+  const mix = s.matched_error_rate, rate = (k) => Math.round(100 * mix[k].mathematics_error_rate);
   const points = (x) => (100 * x).toFixed(1), rest = s.ablation.filter((r) => r !== all && r !== maths);
   return card("", el("h2", { id: "ablation", class: "anchor", tabindex: -1 }, "Same average score, different behaviour", el("span", { class: "tag" }, "Exploratory")),
     el("p", {}, "Qwen's probe rated questions with numeric answer choices as much riskier than other questions in the same subject. To find out why, the probe was retrained without each training subject in turn."),
@@ -40,7 +41,13 @@ function ablation(s) {
     ...[all, maths, ...rest].map((r) => plotRow({ label: r === all ? "All six subjects" : `Without ${pretty(r.left_out).replace("High school ", "").replace("us history", "US history")}`,
       value: 100 * r.gap, lower: 100 * r.lower, upper: 100 * r.upper, text: [points(r.gap), " ", el("small", {}, `AUROC ${three(r.auroc)}`)] }, range, r === maths)), axis(range),
     el("p", { style: "margin:16px 0 8px" }, `Leaving out mathematics cut the gap by about ${Math.round(100 * (1 - maths.gap / all.gap))}%, while the average score barely moved. No other subject had this effect. `, el("strong", {}, "A good average can hide how a probe treats a particular group of questions.")),
-    el("p", { class: "soft small", style: "margin:0" }, "This analysis reuses test questions that had already been studied. It does not show which property of the mathematics questions matters, and nearly equal scores are not proof that the probes are equivalent. Lines show 95% intervals for the gap. The dashed line marks the original probe."));
+    el("p", { class: "soft small", style: "margin:0" }, "Lines show 95% intervals for the gap. The dashed line marks the original probe. Nearly equal scores are not proof that the probes are equivalent."),
+    el("h3", { style: "margin-top:28px" }, "Was it the numbers, or how often the answers were wrong?"),
+    el("p", {}, `The probe was trained again with ${mix.usual.mathematics_questions} mathematics questions, in two versions. Both had the same size and about as many numeric questions, but different shares of wrong answers. The gap nearly disappeared when mathematics was wrong no more often than the other subjects.`),
+    ...[["usual", "Usual"], ["matched", "Matched"]].map(([k, name]) => plotRow({ label: `${name}: ${rate(k)}% wrong`, value: 100 * mix[k].value, lower: 100 * mix[k].lower, upper: 100 * mix[k].upper,
+      text: [points(mix[k].value), " ", el("small", {}, `AUROC ${three(mix[k].auroc)}`)] }, range, k === "matched")), axis(range),
+    el("p", { style: "margin:16px 0 8px" }, "So the probe had learned that questions like these are usually answered wrongly. The numbers alone did not cause the gap."),
+    el("p", { class: "soft small", style: "margin:0" }, "Both analyses reuse test questions that had already been studied, and cover Qwen only. Matching keeps the mathematics questions that Qwen answered correctly, which may differ in other ways."));
 }
 
 function crossModel(s) {
@@ -73,7 +80,7 @@ export function research(s) {
     card("", el("h2", {}, "Main findings"), el("ol", { class: "findings" },
       finding("Activations predict errors, but simple answer probabilities remain competitive.", `For Qwen, the probe scores ${three(s.auroc.qwen.probe.value)} and the probability of the chosen answer scores ${three(s.auroc.qwen.max_prob.value)}.`),
       finding("The two probes behave differently where the models disagree.", "Qwen's still finds Qwen's errors. SmolLM2's is near chance."),
-      finding(`Excluding mathematics from training cut numeric risk sensitivity by about ${Math.round(100 * (1 - maths.gap / all.gap))}%.`, "Overall AUROC was nearly unchanged."),
+      finding(`Excluding mathematics from training cut numeric risk sensitivity by about ${Math.round(100 * (1 - maths.gap / all.gap))}%.`, "Overall AUROC was nearly unchanged. The main reason was how often those training answers were wrong."),
       finding("With limited review, the probe shows no clear advantage.", `Checking Qwen's riskiest 20% of answers finds ${r.probe.errors_found} errors with the probe and ${r.max_prob.errors_found} with answer probability.`))),
     ablation(s), performance(s), crossModel(s),
     card("", el("h2", {}, "Limitations"),

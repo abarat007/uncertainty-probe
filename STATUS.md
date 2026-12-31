@@ -17,6 +17,7 @@
 | Experiment 2, numeric formatting | Done: subgroup analysis (exploratory) and 100 fresh questions (new experiment) |
 | Experiment 3, review budgets | Done (post hoc) |
 | Follow-up, Qwen's probe without mathematics | Done (post hoc): mathematics explains part of the numeric gap. See `RESULTS.md` |
+| Second follow-up, matched error rate | Done (post hoc): the error rate of the mathematics questions is mainly responsible |
 | Supplementary checks | Done (exploratory): direct comparison of the two probes, and overlap of flagged answers |
 | Reproduction from saved predictions | Done: `python -m extension.reproduce_analysis` rebuilds 16 tables with no model |
 
@@ -34,4 +35,4 @@
 ## Next
 
 - Not done: rotating option order.
-- Not done: a repeat of the mathematics ablation with matched error rates, or any test on new data.
+- Not done: a repeat of the training tests on new questions or for SmolLM2.

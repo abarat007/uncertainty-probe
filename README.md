@@ -15,8 +15,13 @@ numeric risk gap by about 44%, while overall AUROC remained nearly unchanged.** 
 
 ![Without mathematics, the numeric risk gap falls from 40.7 to 22.6 percentile points while macro AUROC goes from 0.687 to 0.689](figures/fig6_training_ablation.png)
 
-Two probes with nearly the same average score can treat a recognisable group of questions very differently. This is a post hoc ablation. It
-shows that training data matters here, not which property of the mathematics questions is responsible.
+Two probes with nearly the same average score can treat a recognisable group of questions very differently.
+
+**The error rate was mainly responsible, not the numbers.** Qwen got 67% of the mathematics training questions wrong. Keeping 81 of them but matching their
+error rate to the other subjects shrank the gap to 3.8 points. The same number of questions at the usual error rate left it at 38.5. Overall AUROC was
+0.688 both times. The probe had learned that questions like these are usually answered wrongly.
+
+Both tests are post hoc and cover one model.
 
 ## Key results
 
@@ -26,7 +31,7 @@ shows that training data matters here, not which property of the mathematics que
    [0.591, 0.693]. SmolLM2's is near chance at 0.512 [0.458, 0.564]. The difference between them depends partly on three small subjects.
 3. **Digit characters are probably not the main cause of the numeric pattern.** Writing 24 as "twenty-four" in 100 fresh questions did not lower
    Qwen's risk score.
-4. **Training data is part of the cause.** See the main finding above.
+4. **The pattern comes from the probe's training labels.** See the main finding above.
 5. **No clear benefit for limited review.** Checking the riskiest 20% of answers, the probe finds 168 of Qwen's 623 errors and answer
    probability finds 182. They choose quite different answers: only 136 of 289 are shared.
 
@@ -56,6 +61,7 @@ AUROC is the chance that a wrong answer is ranked as riskier than a right one. 0
 | Cross-model errors | Does the probe track its own model's errors? | Post hoc |
 | Review budgets | Does the probe help when few answers can be checked? | Post hoc simulation |
 | Training ablation | Does mathematics training cause the numeric pattern? | Post hoc, reading rule fixed first |
+| Matched error rate | Is it the content of mathematics or its error rate? | Post hoc, reading rule fixed first |
 | Paired model comparison, review overlap | Do the probes differ? Do methods pick the same answers? | Supplementary, exploratory |
 
 ## Limitations
@@ -82,7 +88,7 @@ uv run python -m extension.reproduce_analysis
 
 This rebuilds 16 tables from [`results/pilot_predictions.csv.gz`](results/README.md) and compares each with `results/`: the pilot AUROCs and
 their differences, cross-model, numeric and review analyses, and both supplementary checks. Add `--out DIR` to keep the tables. It cannot
-rebuild the digits-to-words experiment (needs the models) or the training ablation (needs saved activations).
+rebuild the digits-to-words experiment (needs the models) or the two training tests (need saved activations).
 
 ### Option B: run everything from scratch
 
@@ -117,6 +123,7 @@ uv run python -m extension.exp2b_analyse
 uv run python -m extension.exp3_review_budget
 uv run python -m extension.exp4_leave_subject_out
 uv run python -m extension.exp5_supplementary
+uv run python -m extension.exp6_matched_error_rate
 ```
 
 `extension.figures` and `extension.check_numbers` then redraw the figures and check the documents' numbers.

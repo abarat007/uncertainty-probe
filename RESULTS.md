@@ -11,9 +11,10 @@ for multiple comparisons. The plan and later additions are in [EXTENSION_PROTOCO
 | RQ3. Do activations help when review is limited? | Better than stated confidence, no better than answer probability |
 
 **Main finding.** Leaving mathematics out of probe training cut Qwen's numeric risk gap by about 44%, while overall macro AUROC
-barely moved (0.687 to 0.689). See [the ablation](#follow-up-qwens-probe-without-mathematics-post-hoc).
+barely moved (0.687 to 0.689). A second test traced this to how often the mathematics answers were wrong, not to their numeric content.
+See [the ablation](#follow-up-qwens-probe-without-mathematics-post-hoc) and [the matched test](#second-follow-up-content-or-error-rate-post-hoc).
 
-Everything except the digits-to-words tables and the ablation can be recomputed from saved predictions, with no model:
+Everything except the digits-to-words tables and the two training tests can be recomputed from saved predictions, with no model:
 `uv run python -m extension.reproduce_analysis`. Column definitions are in [results/README.md](results/README.md).
 
 ## Original pilot (frozen experiment)
@@ -204,8 +205,34 @@ can hide this. The AUROCs are point estimates, so this is not a claim that they 
 one kind of subject disappears, and the training set shrinks from 1,020 to 850. The controls make size alone an unlikely cause.
 
 **Reading.** By the rule fixed before training, mathematics explains part of the gap. Leaving it out shrank the gap a lot, and no
-other subject did. More than half remains, and why is not known. This test cannot separate mathematics' high error rate
-from its numeric content.
+other subject did. More than half remains. This test cannot separate mathematics' high error rate
+from its numeric content, so a second one was run.
+
+## Second follow-up: content or error rate? (post hoc)
+
+The probe was refitted with all five other subjects plus 81 mathematics questions, chosen at random 100 times. In one version the
+mathematics answers were wrong as often as in the other subjects. In the other they were wrong as often as usual. Both versions have the same
+size and about 80 numeric questions in training.
+
+| Mathematics in training | Questions | Mathematics error rate | Gap in risk percentile | Macro AUROC |
+|---|---|---|---|---|
+| All (original) | 170 | 0.671 | +0.407 [0.369, 0.442] | 0.687 |
+| None | 0 | | +0.226 [0.180, 0.272] | 0.689 |
+| **Usual error rate** | 81 | 0.667 | **+0.385 [0.346, 0.421]** | 0.688 |
+| **Matched error rate** | 81 | 0.309 | **+0.038 [−0.012, 0.090]** | 0.688 |
+
+The two versions differ by 0.346 [0.309, 0.383]. Across the 100 random choices the gap ranged from 0.002 to 0.072 when matched, and from 0.369 to
+0.401 at the usual rate (middle 95%).
+
+**Reading.** By the rule fixed before training, the error rate is mainly responsible. With the same amount of numeric content, the gap nearly
+disappeared once the answers were wrong less often.
+
+**The result went further than planned.** The rule expected the matched gap to fall at most to the level without mathematics. It fell below it. So
+mathematics questions that are mostly answered correctly do more than remove a cue: they teach the probe that such questions are
+fairly safe. The probe still has to recognise the content. The error rate decides which way that counts.
+
+**Limits.** Matching keeps every mathematics question Qwen got right, and those may be easier or look different. The matched probe is not a corrected one:
+numeric questions really are wrong 0.126 more often. This was tested for Qwen only, on test questions already used.
 
 ## Experiment 3: limited review budgets (post hoc)
 

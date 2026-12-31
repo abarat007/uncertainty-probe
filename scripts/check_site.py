@@ -240,6 +240,10 @@ def behaviour(base):
             "1,446",
             "about 44%",
             "Exploratory",
+            "38.5",
+            "3.8",
+            "67% wrong",
+            "31% wrong",
         ):
             check(value in body, f"Research page does not show {value}")
         links = set(page.eval_on_selector_all("a[href^=http]", "a => a.map(x => x.href)"))

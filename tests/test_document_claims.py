@@ -130,6 +130,28 @@ def test_ablation_tables():
             assert row[-1] == f"{r.macro_auroc:.3f}"
 
 
+def test_matched_error_rate_tables():
+    names = {
+        "All (original)": "all",
+        "None": "no_mathematics",
+        "Usual error rate": "usual",
+        "Matched error rate": "matched",
+    }
+    for doc, scale, places in (("RESULTS.md", 1, 3), ("RESEARCH_REPORT.md", 100, 1)):
+        rows = find(doc, "Mathematics in training", "Questions")
+        assert {r[0] for r in rows} == set(names)
+        for name, n, rate, gap, auc in rows:
+            r = pick("exp6_matched_error_rate", training_set=names[name])
+            values = [scale * round(v, 3) for v in (r.percentile_gap, r.lower, r.upper)]
+            assert gap == cell(*values, doc == "RESULTS.md", places), (doc, name)
+            assert (n, auc) == (str(r.n_mathematics), f"{r.macro_auroc:.3f}")
+            assert rate == ("" if name == "None" else f"{r.mathematics_error_rate:.3f}")
+    r = {k: pick("exp6_matched_error_rate", training_set=k) for k in ("usual", "matched")}
+    text = flat("README.md")
+    assert f"shrank the gap to {100 * r['matched'].percentile_gap:.1f} points" in text
+    assert f"usual error rate left it at {100 * r['usual'].percentile_gap:.1f}" in text
+
+
 def test_overlap_tables():
     names = {
         "both": "n_both",

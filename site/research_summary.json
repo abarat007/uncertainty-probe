@@ -163,6 +163,24 @@
    "upper": 0.447071
   }
  ],
+ "matched_error_rate": {
+  "matched": {
+   "value": 0.0383044,
+   "lower": -0.0119567,
+   "upper": 0.0900566,
+   "auroc": 0.68754,
+   "mathematics_questions": 81,
+   "mathematics_error_rate": 0.308642
+  },
+  "usual": {
+   "value": 0.384772,
+   "lower": 0.345704,
+   "upper": 0.420892,
+   "auroc": 0.688082,
+   "mathematics_questions": 81,
+   "mathematics_error_rate": 0.666667
+  }
+ },
  "review_20": {
   "qwen": {
    "random": {

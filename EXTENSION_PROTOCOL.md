@@ -116,6 +116,22 @@ and the idea came from Experiment 2.
 
 Leaving out mathematics removes both its high error rate and its numeric content, so this cannot say which one matters.
 
+## Supplementary checks (exploratory)
+
+Written after every result above was known, and before the code below was run. Rough values from an outside calculation had
+been seen for both, so neither is a prediction. No model is run and nothing is trained.
+
+**A. Do the two probes differ in how well they find their own model's errors?** Separate intervals for two models do not test
+their difference. On the 533 disagreement questions, take macro AUROC of Qwen's probe for Qwen's errors minus macro AUROC of
+SmolLM2's probe for SmolLM2's errors. Each bootstrap draw uses the same resampled questions for both models, resampled within
+subject and disagreement group (2,000 draws, pilot seed). Subjects count only if both groups are present. Repeat without the
+subjects that have fewer than 10 questions in a group, and for maximum answer probability as context.
+
+**B. Do the probe and maximum probability pick the same answers to review?** At the 20% within-subject budget, using the
+ranking, rounding and tie rules of Experiment 3, count answers chosen by both and by only one, and the errors in each part.
+With P and M the two selections, overlap coefficient = |P and M| / min(|P|, |M|) and Jaccard similarity = |P and M| / |P or M|.
+For reference, also report the overlap expected if the two selections were unrelated within each subject.
+
 ## Deviations
 
 Added after the results above had been seen. None replaces a planned analysis.

@@ -1,0 +1,5 @@
+effect,estimate,lower,upper
+error_rate_effect,0.346467,0.309006,0.382919
+mathematics_effect,0.158303,0.135592,0.179991
+remaining_effect,-0.188164,-0.205938,-0.169497
+share_from_error_rate,2.18863,2.05553,2.33596

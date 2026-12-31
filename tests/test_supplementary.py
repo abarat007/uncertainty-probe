@@ -9,7 +9,14 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from extension import common, exp3_review_budget, exp5_supplementary, publish_predictions, site_summary
+from extension import (
+    common,
+    exp3_review_budget,
+    exp5_supplementary,
+    exp6_matched_error_rate,
+    publish_predictions,
+    site_summary,
+)
 from extension.common import PREDICTIONS, PUBLISHED, ROOT, RunError, load_published
 from extension.exp1_cross_model import match_models
 from extension.reproduce_analysis import compare
@@ -174,3 +181,44 @@ def test_compare_reports_changes(tmp_path):
 
 def test_site_summary_is_current():
     assert json.loads(site_summary.PATH.read_text()) == json.loads(json.dumps(site_summary.build()))
+
+
+# Matched error rate
+def test_matched_training_sets_differ_in_mathematics_error_rate():
+    y = np.r_[np.zeros(591), np.ones(259), np.zeros(56), np.ones(114)].astype(
+        int
+    )  # the pilot's counts for Qwen
+    maths = np.arange(1020) >= 850
+    rng = np.random.default_rng(0)
+    sets = {
+        k: exp6_matched_error_rate.choose(y, maths, *n, rng) for k, n in exp6_matched_error_rate.MIXES.items()
+    }
+    for rows in sets.values():
+        assert len(rows) == len(set(rows)) == 931 and maths[rows].sum() == 81 and set(range(850)) <= set(rows)
+    rate = {k: y[rows][maths[rows]].mean() for k, rows in sets.items()}
+    assert abs(rate["matched"] - 259 / 850) < 0.01 and abs(rate["usual"] - 114 / 170) < 0.01
+
+
+@pytest.mark.parametrize(
+    "args,want",
+    [((-0.1, 0.3, 0.2, 0.9), "inconclusive"), ((0.1, 0.3, 0.2, 0.7), "mainly the error rate"), ((0.1, 0.1, 0.05, 0.5), "both"),
+     ((0.1, 0.1, 0.05, 0.3), "not mainly the error rate"), ((0.1, 0.1, -0.01, 0.9), "not mainly the error rate"),
+     ((0.1, -0.1, -0.2, -0.5), "not mainly the error rate")],
+)  # fmt: skip
+def test_matched_reading_rule(args, want):
+    assert exp6_matched_error_rate.reading(*args) == want
+
+
+def test_saved_matched_result():
+    t = pd.read_csv(PUBLISHED / "exp6_matched_error_rate.csv").set_index("training_set")
+    e = pd.read_csv(PUBLISHED / "exp6_effects.csv").set_index("effect")
+    d = e.loc["error_rate_effect"]
+    assert abs(t.percentile_gap.usual - t.percentile_gap.matched - d.estimate) < 1e-5
+    share = e.estimate.share_from_error_rate
+    assert (
+        exp6_matched_error_rate.reading(e.lower.mathematics_effect, d.estimate, d.lower, share)
+        == "mainly the error rate"
+    )
+    assert (
+        abs(t.numeric_train_questions.usual - t.numeric_train_questions.matched) < 1
+    )  # numeric content is held fixed

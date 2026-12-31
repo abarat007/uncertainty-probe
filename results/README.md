@@ -48,5 +48,6 @@ uv run python -m extension.reproduce_analysis
 | `exp2a_*`, `exp2b_*` | Numeric questions in the pilot, and the digits-to-words experiment |
 | `exp3_*` | Review budgets |
 | `exp4_leave_subject_out.csv` | Qwen's probe refitted without one training subject at a time |
+| `exp6_*` | Qwen's probe with 81 mathematics questions at a matched or usual error rate |
 | `exp5_*` | Supplementary checks: comparison between the two probes, and overlap of review choices |
 | `walkthrough.json` | Saved values for one question, used as a worked example |

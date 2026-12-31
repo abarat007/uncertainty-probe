@@ -50,6 +50,9 @@ def build() -> dict:
         },
         "ablation": [{"left_out": r.left_out, "auroc": r.macro_auroc, "gap": r.percentile_gap, "lower": r.percentile_gap_lower,
                       "upper": r.percentile_gap_upper} for r in ablation.itertuples()],
+        "matched_error_rate": {r.training_set: {"value": r.percentile_gap, "lower": r.lower, "upper": r.upper, "auroc": r.macro_auroc,
+                                                "mathematics_questions": r.n_mathematics, "mathematics_error_rate": r.mathematics_error_rate}
+                               for r in t["exp6_matched_error_rate"].itertuples() if r.training_set in ("matched", "usual")},
         "review_20": {m: {k: {f: float(one(review, model=m, method=k, allocation="within_subject", budget=0.2)[f])
                               for f in ("reviewed", "errors_found", "recall", "precision")} for k in ("random", *METHODS)} for m in MODELS},
         "review_overlap_20": {m: {k: int(overlap.loc[m, k]) for k in ("n_probe", "n_both", "n_probe_only", "n_max_prob_only", "errors_both",

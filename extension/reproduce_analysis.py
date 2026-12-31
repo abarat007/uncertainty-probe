@@ -27,7 +27,7 @@ TABLES = {
 }  # fmt: skip
 NOT_COVERED = """Not covered, because they need more than these predictions:
   - digits to words (results/exp2b_*): needs the models, or the saved runs in artifacts/extension/
-  - leaving out training subjects (results/exp4_*): needs the saved activations
+  - refits on other training questions (results/exp4_*, results/exp6_*): need the saved activations
   - training error rates, reply quality and the walkthrough: need the pilot run"""
 
 
